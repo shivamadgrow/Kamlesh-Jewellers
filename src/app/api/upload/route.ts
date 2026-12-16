@@ -55,9 +55,6 @@ export async function POST(req: NextRequest) {
     const outName = `${baseName}-${uniqueSuffix}.webp`;
     const thumbName = `${baseName}-${uniqueSuffix}-thumb.webp`;
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-    await fs.mkdir(uploadDir, { recursive: true });
-
     let pipeline = sharp(buffer)
       .rotate()
       .resize(1000, 1000, { fit: "inside", withoutEnlargement: true });
@@ -82,17 +79,27 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    await pipeline.webp({ quality: 86 }).toFile(path.join(uploadDir, outName));
-
-    // Auto thumbnail (400x400)
-    await sharp(buffer)
+    const outWebp = await pipeline.webp({ quality: 86 }).toBuffer();
+    const thumbWebp = await sharp(buffer)
       .rotate()
       .resize(400, 400, { fit: "cover" })
       .webp({ quality: 80 })
-      .toFile(path.join(uploadDir, thumbName));
+      .toBuffer();
 
-    const publicUrl = `/uploads/${folder}/${outName}`;
-    const thumbUrl = `/uploads/${folder}/${thumbName}`;
+    let publicUrl = "";
+    let thumbUrl = "";
+
+    if (process.env.VERCEL) {
+      publicUrl = `data:image/webp;base64,${outWebp.toString("base64")}`;
+      thumbUrl = `data:image/webp;base64,${thumbWebp.toString("base64")}`;
+    } else {
+      const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+      await fs.mkdir(uploadDir, { recursive: true });
+      await fs.writeFile(path.join(uploadDir, outName), outWebp);
+      await fs.writeFile(path.join(uploadDir, thumbName), thumbWebp);
+      publicUrl = `/uploads/${folder}/${outName}`;
+      thumbUrl = `/uploads/${folder}/${thumbName}`;
+    }
 
     // Optional SKU Auto-Mapping if filename starts with or matches SKU (e.g. KJ-GLD-001.jpg or KJ-GLD-001_2.png)
     let mappedSku: string | null = null;
