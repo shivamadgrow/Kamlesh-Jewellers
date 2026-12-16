@@ -219,10 +219,10 @@ export function CategoryShowcase({ categories }: { categories: CategoryItem[] })
             </h2>
           </div>
           <Link
-            href="/shop"
-            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#0E0E0F] transition hover:text-[#C9A96E]"
+            href="/collections"
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#0E0E0F] transition hover:text-[#8A682D]"
           >
-            <span>View Full Catalog</span>
+            <span>View All Collections</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </FadeUp>

@@ -119,6 +119,7 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
+                ["Collections Hub", "/collections"],
                 ["All Jewellery", "/shop"],
                 ["22K & 18K Gold", "/gold"],
                 ["Diamond Atelier", "/diamond"],

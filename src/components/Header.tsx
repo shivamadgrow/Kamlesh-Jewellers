@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useStore } from "./StoreContext";
 import { formatINR } from "@/lib/pricing";
 import {
@@ -14,6 +14,7 @@ import {
   Star,
   Globe,
   ArrowRight,
+  ChevronDown,
 } from "lucide-react";
 
 interface SearchSuggestion {
@@ -27,14 +28,28 @@ interface SearchSuggestion {
   images: string[];
 }
 
+const COLLECTION_LINKS = [
+  { label: "All Collections Hub", href: "/collections", sub: "Explore by department" },
+  { label: "Full Shop Catalog", href: "/shop", sub: "100+ designs with filters" },
+  { label: "22K & 18K Gold", href: "/gold", sub: "Necklaces, mangalsutra, bangles" },
+  { label: "Diamond Atelier", href: "/diamond", sub: "IGI solitaires & fine studs" },
+  { label: "Silver & Pooja", href: "/silver", sub: "925 payal, 999 idols & coins" },
+  { label: "Bridal Trousseau", href: "/bridal", sub: "Kundan, polki & rani haar" },
+  { label: "Men's Collection", href: "/mens", sub: "Rope chains, kadas & rings" },
+  { label: "Kids & Baby", href: "/kids", sub: "Nazariya, baby bangles & studs" },
+  { label: "Piercing Friendly", href: "/piercing", sub: "Sterile studs & nose pins" },
+];
+
 export function Header() {
   const { settings, rates, wishlist, locale, setLocale, t } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -46,7 +61,9 @@ export function Header() {
     if (!searchOpen || query.trim().length < 2) return;
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/products?q=${encodeURIComponent(query.trim())}&limit=5`);
+        const res = await fetch(
+          `/api/products?q=${encodeURIComponent(query.trim())}&limit=5`
+        );
         if (res.ok) {
           const data = await res.json();
           setSuggestions(data.products || []);
@@ -63,13 +80,12 @@ export function Header() {
   const gold22k = rates.find((r) => r.metalKey === "GOLD_22K");
   const silver999 = rates.find((r) => r.metalKey === "SILVER_999");
 
-  const navItems = [
-    { label: t("collections"), href: "/shop" },
+  const primaryLinks = [
     { label: t("gold"), href: "/gold" },
     { label: t("diamond"), href: "/diamond" },
     { label: t("silver"), href: "/silver" },
     { label: t("bridal"), href: "/bridal" },
-    { label: t("customJewellery"), href: "/custom-jewellery" },
+    { label: "Custom", href: "/custom-jewellery" },
     { label: t("piercing"), href: "/piercing" },
     { label: t("about"), href: "/about" },
     { label: t("contact"), href: "/contact" },
@@ -84,62 +100,94 @@ export function Header() {
 
   return (
     <>
-      {/* Top Announcement & Live Rate Bar */}
-      {settings.announcementEnabled && (
-        <div className="bg-[#0E0E0F] text-[#D9D9DB] border-b border-[#252528]">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-[11px] tracking-wide">
-            <div className="flex items-center gap-2 text-[#C9A96E]">
+      {/* Top Utility Bar: Google Rating + Live Rates + Language + Phone */}
+      <div className="bg-[#0E0E0F] text-[#D9D9DB] border-b border-[#252528]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-[11px] tracking-wide sm:px-6">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-1.5 text-[#C9A96E] shrink-0">
               <Star className="h-3 w-3 fill-[#C9A96E] text-[#C9A96E]" />
               <span className="font-medium">
-                {settings.googleRating}★ ({settings.googleReviewCount.toLocaleString("en-IN")}+ Google Reviews)
-              </span>
-              <span className="hidden text-[#B8B8BA] sm:inline">|</span>
-              <span className="hidden text-[#D9D9DB] sm:inline truncate max-w-md lg:max-w-xl">
-                {settings.announcementText}
+                {settings.googleRating}★ ({settings.googleReviewCount.toLocaleString("en-IN")}+)
               </span>
             </div>
-            <div className="flex items-center gap-4 text-[11px]">
-              {gold22k && (
-                <span>
-                  22K Gold:{" "}
-                  <strong className="text-[#C9A96E]">
-                    {formatINR(gold22k.ratePer10Gram)}/10g
-                  </strong>
+            {settings.announcementEnabled && (
+              <>
+                <span className="hidden text-[#444448] md:inline">|</span>
+                <span className="hidden truncate text-[#D9D9DB] md:inline max-w-md lg:max-w-lg">
+                  {settings.announcementText}
                 </span>
-              )}
-              {silver999 && (
-                <span className="hidden sm:inline">
-                  Silver 999:{" "}
-                  <strong className="text-white">
-                    {formatINR(silver999.ratePerGram)}/g
-                  </strong>
-                </span>
-              )}
+              </>
+            )}
+          </div>
+
+          <div className="flex items-center gap-4 shrink-0">
+            {gold22k && (
+              <span className="hidden sm:inline">
+                22K:{" "}
+                <strong className="text-[#C9A96E]">
+                  {formatINR(gold22k.ratePer10Gram)}/10g
+                </strong>
+              </span>
+            )}
+            {silver999 && (
+              <span className="hidden lg:inline">
+                Silver:{" "}
+                <strong className="text-white">
+                  {formatINR(silver999.ratePerGram)}/g
+                </strong>
+              </span>
+            )}
+
+            <a
+              href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+              className="hidden items-center gap-1.5 text-[#D9D9DB] transition hover:text-[#C9A96E] md:inline-flex"
+            >
+              <Phone className="h-3 w-3 text-[#C9A96E]" />
+              <span>{settings.phone}</span>
+            </a>
+
+            {/* Compact Language Switcher in Top Bar */}
+            <div className="hidden items-center gap-1 border-l border-[#2D2D31] pl-3 sm:flex">
+              <Globe className="h-3 w-3 text-[#C9A96E]" />
+              {(["en", "gu", "hi"] as const).map((code) => (
+                <button
+                  key={code}
+                  onClick={() => setLocale(code)}
+                  className={`min-h-[24px] min-w-[24px] px-1 transition ${
+                    locale === code
+                      ? "font-semibold text-[#C9A96E] underline underline-offset-2"
+                      : "text-[#B8B8BA] hover:text-white"
+                  }`}
+                >
+                  {code === "en" ? "EN" : code === "gu" ? "ગુ" : "हि"}
+                </button>
+              ))}
             </div>
           </div>
         </div>
-      )}
+      </div>
 
-      {/* Main Editorial Header */}
+      {/* Main Spacious Editorial Header */}
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
             ? "border-b border-[#D9D9DB] bg-white/95 shadow-sm backdrop-blur-md"
-            : "border-b border-[#E8E8EA] bg-white/90 backdrop-blur-sm"
+            : "border-b border-[#E8E8EA] bg-white/95 backdrop-blur-sm"
         }`}
+        onMouseLeave={() => setMegaOpen(false)}
       >
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation menu"
-            className="flex h-10 w-10 items-center justify-center text-[#0E0E0F] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center text-[#0E0E0F] lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
 
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <Link href="/" className="flex shrink-0 items-center pr-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-dark.png"
@@ -150,46 +198,53 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Airy Single-Line Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-5 xl:gap-6 lg:flex"
+            className="hidden items-center gap-6 xl:gap-8 lg:flex"
           >
-            {navItems.map((item) => (
+            {/* Collections Dropdown Trigger */}
+            <div
+              className="relative"
+              onMouseEnter={() => setMegaOpen(true)}
+            >
               <Link
-                key={item.href}
-                href={item.href}
-                className="relative py-1 text-[12px] font-medium uppercase tracking-[0.14em] text-[#1A1A1C] transition-colors hover:text-[#C9A96E] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#C9A96E] after:transition-all hover:after:w-full"
+                href="/collections"
+                className={`inline-flex items-center gap-1 whitespace-nowrap py-2 text-[11.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#8A682D] ${
+                  pathname === "/collections" || pathname === "/shop"
+                    ? "text-[#8A682D]"
+                    : "text-[#1A1A1C]"
+                }`}
               >
-                {item.label}
+                <span>{t("collections")}</span>
+                <ChevronDown className="h-3.5 w-3.5 opacity-70" />
               </Link>
-            ))}
-          </nav>
-
-          {/* Right Utility Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Language Switcher */}
-            <div className="hidden items-center gap-1 border border-[#D9D9DB] px-2 py-1 text-[11px] sm:flex">
-              <Globe className="h-3.5 w-3.5 text-[#8A682D]" />
-              {(["en", "gu", "hi"] as const).map((code) => (
-                <button
-                  key={code}
-                  onClick={() => setLocale(code)}
-                  className={`min-h-[26px] min-w-[26px] px-1.5 py-0.5 transition ${
-                    locale === code
-                      ? "font-semibold text-[#0E0E0F] underline decoration-[#8A682D]"
-                      : "text-[#525257] hover:text-[#0E0E0F]"
-                  }`}
-                >
-                  {code === "en" ? "EN" : code === "gu" ? "ગુ" : "हि"}
-                </button>
-              ))}
             </div>
 
+            {primaryLinks.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative whitespace-nowrap py-2 text-[11.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#8A682D] after:absolute after:bottom-1 after:left-0 after:h-[1px] after:bg-[#C9A96E] after:transition-all ${
+                    active
+                      ? "text-[#8A682D] after:w-full"
+                      : "text-[#1A1A1C] after:w-0 hover:after:w-full"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Clean Right Actions */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search jewellery catalog"
-              className="flex h-11 w-11 items-center justify-center text-[#0E0E0F] transition hover:text-[#C9A96E]"
+              className="flex h-11 w-11 items-center justify-center text-[#0E0E0F] transition hover:text-[#8A682D]"
             >
               <Search className="h-[18px] w-[18px]" />
             </button>
@@ -197,25 +252,84 @@ export function Header() {
             <Link
               href="/wishlist"
               aria-label="Wishlist"
-              className="relative flex h-11 w-11 items-center justify-center text-[#0E0E0F] transition hover:text-[#C9A96E]"
+              className="relative flex h-11 w-11 items-center justify-center text-[#0E0E0F] transition hover:text-[#8A682D]"
             >
               <Heart className="h-[18px] w-[18px]" />
               {wishlist.length > 0 && (
-                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#C9A96E] px-1 text-[10px] font-semibold text-[#0E0E0F]">
+                <span className="absolute right-1.5 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#C9A96E] px-1 text-[10px] font-semibold text-[#0E0E0F]">
                   {wishlist.length}
                 </span>
               )}
             </Link>
 
-            <a
-              href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-              className="hidden items-center gap-1.5 border border-[#0E0E0F] bg-[#0E0E0F] px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition hover:border-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0E0E0F] xl:flex"
+            <Link
+              href="/shop"
+              className="hidden whitespace-nowrap border border-[#0E0E0F] bg-[#0E0E0F] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#C9A96E] transition hover:bg-[#C9A96E] hover:text-[#0E0E0F] xl:inline-flex"
             >
-              <Phone className="h-3.5 w-3.5" />
-              <span>Call Showroom</span>
-            </a>
+              Catalog
+            </Link>
           </div>
         </div>
+
+        {/* Luxury Collections Mega-Menu */}
+        {megaOpen && (
+          <div className="hidden border-t border-[#E5E5E7] bg-white shadow-xl lg:block">
+            <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-6 py-8">
+              <div className="col-span-8 grid grid-cols-3 gap-4">
+                {COLLECTION_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMegaOpen(false)}
+                    className="group border border-[#EFEFF1] bg-[#FAFAFA] p-3.5 transition hover:border-[#C9A96E] hover:bg-white"
+                  >
+                    <p className="font-serif text-lg font-medium text-[#0E0E0F] group-hover:text-[#8A682D]">
+                      {item.label}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#525257]">{item.sub}</p>
+                  </Link>
+                ))}
+              </div>
+              <div className="col-span-4 flex flex-col justify-between border border-[#252528] bg-[#0E0E0F] p-6 text-white">
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-[#C9A96E]">
+                    Also Explore
+                  </span>
+                  <div className="mt-3 flex flex-col gap-2.5 text-sm">
+                    <Link
+                      href="/gallery"
+                      onClick={() => setMegaOpen(false)}
+                      className="text-[#D9D9DB] hover:text-[#C9A96E]"
+                    >
+                      Bridal & Studio Lookbook →
+                    </Link>
+                    <Link
+                      href="/blog"
+                      onClick={() => setMegaOpen(false)}
+                      className="text-[#D9D9DB] hover:text-[#C9A96E]"
+                    >
+                      Jewellery Buying Journal →
+                    </Link>
+                    <Link
+                      href="/faq"
+                      onClick={() => setMegaOpen(false)}
+                      className="text-[#D9D9DB] hover:text-[#C9A96E]"
+                    >
+                      Purity & Piercing FAQs →
+                    </Link>
+                  </div>
+                </div>
+                <Link
+                  href="/custom-jewellery"
+                  onClick={() => setMegaOpen(false)}
+                  className="mt-5 inline-flex items-center justify-center bg-[#C9A96E] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0E0E0F]"
+                >
+                  Start Custom Design
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Mobile Navigation Drawer */}
@@ -231,6 +345,8 @@ export function Header() {
               <img
                 src="/images/logo-white.png"
                 alt="Kamlesh Jewellers"
+                width={150}
+                height={36}
                 className="h-9 w-auto object-contain"
               />
               <button
@@ -263,12 +379,21 @@ export function Header() {
 
             <nav className="mt-4 flex flex-1 flex-col gap-1 overflow-y-auto">
               {[
-                ...navItems,
+                { label: "Collections Hub", href: "/collections" },
+                { label: "All Jewellery Catalog", href: "/shop" },
+                { label: "22K & 18K Gold", href: "/gold" },
+                { label: "Diamond Atelier", href: "/diamond" },
+                { label: "Silver & Pooja", href: "/silver" },
+                { label: "Bridal Trousseau", href: "/bridal" },
                 { label: "Men's Collection", href: "/mens" },
                 { label: "Kids & Baby", href: "/kids" },
+                { label: "Custom Jewellery", href: "/custom-jewellery" },
+                { label: "Piercing Studio", href: "/piercing" },
                 { label: "Gallery", href: "/gallery" },
                 { label: "Journal / Blog", href: "/blog" },
+                { label: "About Us", href: "/about" },
                 { label: "FAQ", href: "/faq" },
+                { label: "Contact Showroom", href: "/contact" },
               ].map((item) => (
                 <Link
                   key={item.href}
@@ -300,7 +425,7 @@ export function Header() {
         >
           <div className="w-full max-w-2xl border border-[#C9A96E]/40 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#D9D9DB] pb-3">
-              <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#7A7A7D]">
+              <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#525257]">
                 Search Kamlesh Jewellers Atelier
               </span>
               <button
@@ -340,7 +465,9 @@ export function Header() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={item.images[0] || "/products/gold/bridal-necklace-1.webp"}
+                      src={
+                        item.images[0] || "/products/gold/bridal-necklace-1.webp"
+                      }
                       alt={item.name}
                       className="h-12 w-12 object-cover bg-[#EFEFF1]"
                     />
@@ -348,7 +475,7 @@ export function Header() {
                       <p className="truncate text-sm font-medium text-[#0E0E0F]">
                         {item.name}
                       </p>
-                      <p className="text-xs text-[#7A7A7D]">
+                      <p className="text-xs text-[#525257]">
                         {item.purity} {item.metal} • {item.sku}
                       </p>
                     </div>
@@ -361,21 +488,26 @@ export function Header() {
             )}
 
             <div className="mt-4 flex flex-wrap gap-2">
-              {["Mangalsutra", "Solitaire", "Jhumka", "Payal", "Nose Pin", "Kada"].map(
-                (tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => {
-                      setSearchOpen(false);
-                      router.push(`/shop?q=${encodeURIComponent(tag)}`);
-                    }}
-                    className="border border-[#D9D9DB] px-3 py-1 text-xs text-[#1A1A1C] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
-                  >
-                    {tag}
-                  </button>
-                )
-              )}
+              {[
+                "Mangalsutra",
+                "Solitaire",
+                "Jhumka",
+                "Payal",
+                "Nose Pin",
+                "Kada",
+              ].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    router.push(`/shop?q=${encodeURIComponent(tag)}`);
+                  }}
+                  className="border border-[#D9D9DB] px-3 py-1 text-xs text-[#1A1A1C] transition hover:border-[#C9A96E] hover:text-[#8A682D]"
+                >
+                  {tag}
+                </button>
+              ))}
             </div>
           </div>
         </div>
