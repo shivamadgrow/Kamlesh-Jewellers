@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id             String    @id @default(cuid())
+  name           String
+  slug           String    @unique
+  description    String
+  metalType      String
+  image          String
+  displayOrder   Int       @default(0)
+  isFeatured     Boolean   @default(true)
+  seoTitle       String
+  seoDescription String
+  products       Product[]
+  createdAt      DateTime  @default(now())
+}
+
+model Product {
+  id                 String   @id @default(cuid())
+  sku                String   @unique
+  name               String
+  slug               String   @unique
+  categoryId         String
+  category           Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subCategory        String
+  metal              String
+  purity             String
+  weightGrams        Float
+  diamondCarat       Float?
+  basePrice          Int
+  autoPriceEnabled   Boolean  @default(true)
+  makingChargePct    Float    @default(12.0)
+  shortDescription   String
+  description        String
+  occasion           String
+  gender             String
+  isPiercingFriendly Boolean  @default(false)
+  stockStatus        String   @default("IN_STOCK")
+  isFeatured         Boolean  @default(false)
+  isNewArrival       Boolean  @default(false)
+  isBestseller       Boolean  @default(false)
+  tags               String   @default("")
+  images             String   @default("[]")
+  altText            String
+  seoTitle           String
+  seoDescription     String
+  viewCount          Int      @default(0)
+  whatsappClicks     Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([metal])
+  @@index([purity])
+  @@index([occasion])
+  @@index([gender])
+}
+
+model MetalRate {
+  id            String   @id @default(cuid())
+  metalKey      String   @unique
+  label         String
+  purity        String
+  ratePerGram   Float
+  ratePer10Gram Float
+  source        String   @default("API")
+  updatedAt     DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                      String   @id @default("main")
+  brandName               String   @default("Kamlesh Jewellers")
+  tagline                 String
+  phone                   String
+  whatsapp                String
+  email                   String
+  address                 String
+  googleMapsEmbedUrl      String
+  googleProfileUrl        String
+  openingHours            String
+  announcementText        String
+  announcementEnabled     Boolean  @default(true)
+  popupTitle              String
+  popupSubtitle           String
+  popupOfferCode          String
+  popupEnabled            Boolean  @default(true)
+  defaultMakingGoldPct    Float    @default(12.0)
+  defaultMakingDiamondPct Float    @default(16.0)
+  defaultMakingSilverPct  Float    @default(18.0)
+  gstPct                  Float    @default(3.0)
+  watermarkEnabled        Boolean  @default(false)
+  autoFetchRatesEnabled   Boolean  @default(true)
+  lastRateFetchAt         DateTime @default(now())
+  googleRating            Float    @default(4.9)
+  googleReviewCount       Int      @default(2659)
+  instagramUrl            String
+  facebookUrl             String
+  updatedAt               DateTime @updatedAt
+}
+
+model Banner {
+  id               String   @id @default(cuid())
+  title            String
+  subtitle         String
+  ctaText          String
+  ctaHref          String
+  secondaryCtaText String   @default("")
+  secondaryCtaHref String   @default("")
+  image            String
+  placement        String   @default("HERO_SLIDER")
+  displayOrder     Int      @default(0)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+}
+
+model Testimonial {
+  id           String   @id @default(cuid())
+  customerName String
+  rating       Int      @default(5)
+  reviewText   String
+  serviceTag   String
+  visitDate    String
+  isFeatured   Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Lead {
+  id              String   @id @default(cuid())
+  type            String
+  name            String
+  phone           String
+  email           String   @default("")
+  message         String   @default("")
+  metalPreference String   @default("")
+  budgetRange     String   @default("")
+  occasion        String   @default("")
+  piercingType    String   @default("")
+  preferredDate   String   @default("")
+  preferredTime   String   @default("")
+  referenceImage  String   @default("")
+  productSlug     String   @default("")
+  status          String   @default("NEW")
+  adminNotes      String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model BlogPost {
+  id             String   @id @default(cuid())
+  title          String
+  slug           String   @unique
+  excerpt        String
+  content        String
+  coverImage     String
+  category       String
+  tags           String   @default("")
+  seoTitle       String
+  seoDescription String
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model GalleryItem {
+  id           String   @id @default(cuid())
+  title        String
+  caption      String
+  image        String
+  category     String
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
