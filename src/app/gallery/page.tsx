@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Lookbook & Bridal Gallery",
   description:
-    "Explore bridal sets, diamond solitaires, custom creations, and sterile piercing studio highlights from Kamlesh Jewellers, Chandkheda.",
+    "Explore bridal sets, diamond solitaires, custom creations, and sterile piercing studio highlights from Shreenathji Jewellers, Delhi Darwaja.",
 };
 
 export default async function GalleryPage() {
@@ -22,10 +22,10 @@ export default async function GalleryPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F4F4F5]">
-        <section className="bg-[#0E0E0F] py-14 text-white">
+      <main className="flex-1 bg-[#F7F3EA]">
+        <section className="bg-[#12100E] py-14 text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#C9A96E]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C59B38]">
               Atelier Lookbook
             </p>
             <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
@@ -39,9 +39,9 @@ export default async function GalleryPage() {
             {items.map((item) => (
               <figure
                 key={item.id}
-                className="group overflow-hidden border border-[#D9D9DB] bg-white"
+                className="group overflow-hidden border border-[#DFD6C0] bg-white"
               >
-                <div className="relative aspect-square overflow-hidden bg-[#EFEFF1]">
+                <div className="relative aspect-square overflow-hidden bg-[#EFE9DA]">
                   <Image
                     src={item.image}
                     alt={item.title}
@@ -51,10 +51,10 @@ export default async function GalleryPage() {
                   />
                 </div>
                 <figcaption className="p-5">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9A96E]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C59B38]">
                     {item.category}
                   </span>
-                  <h2 className="mt-1 font-serif text-xl font-medium text-[#0E0E0F]">
+                  <h2 className="mt-1 font-serif text-xl font-medium text-[#12100E]">
                     {item.title}
                   </h2>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#6B6B70]">

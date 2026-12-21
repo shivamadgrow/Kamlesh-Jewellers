@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Journal & Jewellery Buying Guides",
   description:
-    "Read expert guides on BIS HUID gold hallmarking, painless ear piercing in Chandkheda, custom bridal jewellery, and diamond care.",
+    "Read expert guides on BIS HUID gold hallmarking, painless ear piercing in Old City, Ahmedabad, custom bridal jewellery, and diamond care.",
 };
 
 export default async function BlogPage() {
@@ -24,11 +24,11 @@ export default async function BlogPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F4F4F5]">
-        <section className="bg-[#0E0E0F] py-14 text-white">
+      <main className="flex-1 bg-[#F7F3EA]">
+        <section className="bg-[#12100E] py-14 text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#C9A96E]">
-              Kamlesh Journal
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C59B38]">
+              Shreenathji Journal
             </p>
             <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
               Jewellery Guides & Editorial Stories
@@ -41,11 +41,11 @@ export default async function BlogPage() {
             {posts.map((post) => (
               <article
                 key={post.id}
-                className="flex flex-col border border-[#D9D9DB] bg-white transition hover:border-[#C9A96E]"
+                className="flex flex-col border border-[#DFD6C0] bg-white transition hover:border-[#C59B38]"
               >
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="relative aspect-[16/9] w-full overflow-hidden bg-[#EFEFF1]"
+                  className="relative aspect-[16/9] w-full overflow-hidden bg-[#EFE9DA]"
                 >
                   <Image
                     src={post.coverImage}
@@ -57,11 +57,11 @@ export default async function BlogPage() {
                 </Link>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A96E]">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C59B38]">
                       {post.category}
                     </span>
                     <Link href={`/blog/${post.slug}`}>
-                      <h2 className="mt-2 font-serif text-2xl font-medium text-[#0E0E0F] hover:text-[#B59150]">
+                      <h2 className="mt-2 font-serif text-2xl font-medium text-[#12100E] hover:text-[#A88128]">
                         {post.title}
                       </h2>
                     </Link>
@@ -71,7 +71,7 @@ export default async function BlogPage() {
                   </div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0E0E0F] hover:text-[#C9A96E]"
+                    className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#12100E] hover:text-[#C59B38]"
                   >
                     <span>Read Article</span>
                     <ArrowRight className="h-3.5 w-3.5" />

@@ -11,12 +11,12 @@ export function Preloader() {
     let fadeTimer: ReturnType<typeof setTimeout>;
     let hideTimer: ReturnType<typeof setTimeout>;
     try {
-      if (sessionStorage.getItem("kj_preloaded")) return;
+      if (sessionStorage.getItem("snj_preloaded")) return;
       showTimer = setTimeout(() => setVisible(true), 0);
       fadeTimer = setTimeout(() => setFading(true), 280);
       hideTimer = setTimeout(() => {
         setVisible(false);
-        sessionStorage.setItem("kj_preloaded", "1");
+        sessionStorage.setItem("snj_preloaded", "1");
       }, 620);
     } catch {
       // ignore
@@ -37,18 +37,18 @@ export function Preloader() {
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
-      <div className="flex items-center gap-3 border border-[#C9A96E]/60 bg-[#0E0E0F]/95 px-6 py-3 shadow-2xl backdrop-blur-md">
+      <div className="flex items-center gap-3 border border-[#C59B38]/60 bg-[#12100E]/95 px-6 py-3 shadow-2xl backdrop-blur-md">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/logo-white.png"
+          src="/images/logo-header-white.png"
           alt=""
-          width={140}
-          height={33}
-          className="h-8 w-auto object-contain"
+          width={180}
+          height={36}
+          className="h-9 w-auto object-contain"
         />
-        <span className="h-4 w-[1px] bg-[#C9A96E]/50" />
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#C9A96E]">
-          Chandkheda
+        <span className="h-4 w-[1px] bg-[#C59B38]/50" />
+        <span className="text-[10px] uppercase tracking-[0.25em] text-[#C59B38]">
+          Ahmedabad
         </span>
       </div>
     </div>

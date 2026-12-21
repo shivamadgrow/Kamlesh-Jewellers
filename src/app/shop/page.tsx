@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Collections — Gold, Diamond, Silver & Bridal Jewellery",
   description:
-    "Browse 100+ BIS Hallmarked 22K gold necklaces, mangalsutras, bangles, IGI diamond solitaires, 925 silver payals, and piercing-safe studs at Kamlesh Jewellers, Chandkheda.",
+    "Browse 100+ BIS Hallmarked 22K gold necklaces, mangalsutras, bangles, IGI diamond solitaires, 925 silver payals, and piercing-safe studs at Shreenathji Jewellers, Delhi Darwaja.",
 };
 
 export default async function ShopPage({
@@ -35,16 +35,16 @@ export default async function ShopPage({
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F4F4F5]">
-        <section className="bg-[#0E0E0F] py-14 text-white border-b border-[#252528]">
+      <main className="flex-1 bg-[#F7F3EA]">
+        <section className="bg-[#12100E] py-14 text-white border-b border-[#2B2620]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#C9A96E]">
-              Kamlesh Jewellers • Chandkheda Atelier
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C59B38]">
+              Shreenathji Jewellers • Delhi Darwaja Atelier
             </p>
             <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
               The Complete Jewellery Collection
             </h1>
-            <p className="mt-3 max-w-2xl text-sm text-[#B8B8BA]">
+            <p className="mt-3 max-w-2xl text-sm text-[#C4BCA8]">
               Filter by metal, purity (22K, 18K, 14K, 925/999 Silver), weight,
               occasion, or budget. Prices reflect live Ahmedabad bullion rates.
             </p>

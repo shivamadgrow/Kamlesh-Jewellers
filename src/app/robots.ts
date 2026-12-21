@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://kamleshjewellers.in";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://shreenathjijewellers.in";
   return {
     rules: {
       userAgent: "*",

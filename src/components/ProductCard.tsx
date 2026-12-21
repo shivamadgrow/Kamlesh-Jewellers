@@ -16,7 +16,7 @@ export function ProductCard({ product }: { product: EnrichedProduct }) {
 
   const waUrl = buildWhatsAppUrl(
     settings.whatsapp,
-    `Hello Kamlesh Jewellers, I am interested in "${product.name}" (SKU: ${product.sku}, ${product.purity} ${product.metal}, ${product.weightGrams}g, approx. ${formatINR(product.finalPrice)}). Could you share availability?`
+    `Hello Shreenathji Jewellers, I am interested in "${product.name}" (SKU: ${product.sku}, ${product.purity} ${product.metal}, ${product.weightGrams}g, approx. ${formatINR(product.finalPrice)}). Could you share availability?`
   );
 
   const trackWhatsapp = () => {
@@ -28,9 +28,9 @@ export function ProductCard({ product }: { product: EnrichedProduct }) {
   };
 
   return (
-    <article className="group relative flex flex-col border border-[#E5E5E7] bg-white transition-all duration-300 hover:border-[#C9A96E]/60 hover:shadow-[0_14px_34px_-16px_rgba(14,14,15,0.22)]">
+    <article className="group relative flex flex-col border border-[#E8E0CD] bg-white transition-all duration-300 hover:border-[#C59B38]/60 hover:shadow-[0_14px_34px_-16px_rgba(14,14,15,0.22)]">
       {/* Studio Image Container with Hover Zoom + Second Image Reveal */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[#EFEFF1]">
+      <div className="relative aspect-square w-full overflow-hidden bg-[#EFE9DA]">
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
           <Image
             src={primaryImg}
@@ -50,17 +50,17 @@ export function ProductCard({ product }: { product: EnrichedProduct }) {
 
         {/* Top Badges */}
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-1.5">
-          <span className="bg-[#0E0E0F]/85 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-xs">
+          <span className="bg-[#12100E]/85 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-xs">
             {product.purity}
           </span>
           {product.isNewArrival && (
-            <span className="bg-[#C9A96E] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0E0E0F]">
+            <span className="bg-[#C59B38] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#12100E]">
               New
             </span>
           )}
           {product.isPiercingFriendly && (
-            <span className="inline-flex items-center gap-1 bg-white/90 px-2 py-0.5 text-[10px] font-medium text-[#0E0E0F]">
-              <Sparkles className="h-2.5 w-2.5 text-[#C9A96E]" /> Piercing Safe
+            <span className="inline-flex items-center gap-1 bg-white/90 px-2 py-0.5 text-[10px] font-medium text-[#12100E]">
+              <Sparkles className="h-2.5 w-2.5 text-[#C59B38]" /> Piercing Safe
             </span>
           )}
         </div>
@@ -70,11 +70,11 @@ export function ProductCard({ product }: { product: EnrichedProduct }) {
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-          className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#0E0E0F] shadow-sm transition hover:scale-110 hover:text-[#C9A96E]"
+          className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#12100E] shadow-sm transition hover:scale-110 hover:text-[#C59B38]"
         >
           <Heart
             className={`h-4 w-4 ${
-              wishlisted ? "fill-[#C9A96E] text-[#C9A96E]" : ""
+              wishlisted ? "fill-[#C59B38] text-[#C59B38]" : ""
             }`}
           />
         </button>
@@ -85,7 +85,7 @@ export function ProductCard({ product }: { product: EnrichedProduct }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={trackWhatsapp}
-          className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-1.5 bg-[#0E0E0F]/92 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#C9A96E] transition-transform duration-300 group-hover:translate-y-0 hover:bg-[#C9A96E] hover:text-[#0E0E0F]"
+          className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-1.5 bg-[#12100E]/92 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#C59B38] transition-transform duration-300 group-hover:translate-y-0 hover:bg-[#C59B38] hover:text-[#12100E]"
         >
           <MessageCircle className="h-3.5 w-3.5" />
           <span>Enquire on WhatsApp</span>
@@ -100,15 +100,15 @@ export function ProductCard({ product }: { product: EnrichedProduct }) {
             <span>{product.weightGrams}g</span>
           </div>
           <Link href={`/product/${product.slug}`}>
-            <h3 className="mt-1.5 font-serif text-lg font-medium leading-snug text-[#0E0E0F] transition-colors group-hover:text-[#B59150] line-clamp-2">
+            <h3 className="mt-1.5 font-serif text-lg font-medium leading-snug text-[#12100E] transition-colors group-hover:text-[#A88128] line-clamp-2">
               {product.name}
             </h3>
           </Link>
         </div>
 
-        <div className="mt-3 flex items-baseline justify-between border-t border-[#F4F4F5] pt-2.5">
+        <div className="mt-3 flex items-baseline justify-between border-t border-[#F7F3EA] pt-2.5">
           <div>
-            <span className="text-sm font-semibold tracking-tight text-[#0E0E0F]">
+            <span className="text-sm font-semibold tracking-tight text-[#12100E]">
               {formatINR(product.finalPrice)}
             </span>
             <span className="ml-1.5 text-[10px] text-[#525257]">approx.</span>

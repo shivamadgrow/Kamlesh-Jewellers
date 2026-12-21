@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Kids & Newborn Baby Gold Bangles, Nazariya & Silver Anklets",
   description:
-    "Shop skin-safe rounded-edge 22K baby gold bangles, black-bead nazariya bracelets, screw-back baby ear studs, and silver ghungroo anklets at Kamlesh Jewellers.",
+    "Shop skin-safe rounded-edge 22K baby gold bangles, black-bead nazariya bracelets, screw-back baby ear studs, and silver ghungroo anklets at Shreenathji Jewellers.",
 };
 
 export default function KidsPage() {

@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
       thumbUrl = `/uploads/${folder}/${thumbName}`;
     }
 
-    // Optional SKU Auto-Mapping if filename starts with or matches SKU (e.g. KJ-GLD-001.jpg or KJ-GLD-001_2.png)
+    // Optional SKU Auto-Mapping if filename starts with or matches SKU (e.g. SNJ-GLD-001.jpg or SNJ-GLD-001_2.png)
     let mappedSku: string | null = null;
     if (autoMapSku && admin) {
       const rawStem = path

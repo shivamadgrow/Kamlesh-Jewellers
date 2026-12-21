@@ -28,12 +28,12 @@ export async function sendLeadNotifications(lead: {
 
       const notifyTo = process.env.NOTIFY_EMAIL || process.env.SMTP_USER;
       await transporter.sendMail({
-        from: `"Kamlesh Jewellers Concierge" <${process.env.SMTP_USER}>`,
+        from: `"Shreenathji Jewellers Concierge" <${process.env.SMTP_USER}>`,
         to: notifyTo,
         subject: `New ${lead.type.replace(/_/g, " ")} Lead — ${lead.name} (${lead.phone})`,
         html: `
           <div style="font-family:sans-serif;color:#111;max-width:560px">
-            <h2 style="border-bottom:1px solid #C9A96E;padding-bottom:8px;">New Customer Enquiry</h2>
+            <h2 style="border-bottom:1px solid #C59B38;padding-bottom:8px;">New Customer Enquiry</h2>
             <p><strong>Type:</strong> ${lead.type}</p>
             <p><strong>Name:</strong> ${lead.name}</p>
             <p><strong>Phone / WhatsApp:</strong> ${lead.phone}</p>
@@ -44,7 +44,7 @@ export async function sendLeadNotifications(lead: {
             ${lead.preferredDate ? `<p><strong>Preferred Date/Time:</strong> ${lead.preferredDate} ${lead.preferredTime || ""}</p>` : ""}
             ${lead.message ? `<p><strong>Notes:</strong> ${lead.message}</p>` : ""}
             <hr/>
-            <p style="font-size:12px;color:#666">Lead ID: ${lead.id} • Kamlesh Jewellers Admin</p>
+            <p style="font-size:12px;color:#666">Lead ID: ${lead.id} • Shreenathji Jewellers Admin</p>
           </div>
         `,
       });
@@ -56,7 +56,7 @@ export async function sendLeadNotifications(lead: {
   // 2. Optional WhatsApp Cloud API notification
   if (process.env.WHATSAPP_CLOUD_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID) {
     try {
-      const recipient = process.env.WHATSAPP_ADMIN_RECIPIENT || "919375166133";
+      const recipient = process.env.WHATSAPP_ADMIN_RECIPIENT || "919429062804";
       await fetch(
         `https://graph.facebook.com/v20.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`,
         {
@@ -70,7 +70,7 @@ export async function sendLeadNotifications(lead: {
             to: recipient,
             type: "text",
             text: {
-              body: `New ${lead.type} lead at Kamlesh Jewellers:\nName: ${lead.name}\nPhone: ${lead.phone}\nNotes: ${lead.message || lead.piercingType || lead.metalPreference || "—"}`,
+              body: `New ${lead.type} lead at Shreenathji Jewellers:\nName: ${lead.name}\nPhone: ${lead.phone}\nNotes: ${lead.message || lead.piercingType || lead.metalPreference || "—"}`,
             },
           }),
         }

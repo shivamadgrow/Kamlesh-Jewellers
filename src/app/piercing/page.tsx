@@ -12,9 +12,9 @@ import { ShieldCheck, Sparkles, Clock, Heart } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Painless & Hygienic Ear & Nose Piercing in Chandkheda, Ahmedabad",
+  title: "Painless & Hygienic Ear & Nose Piercing in Delhi Darwaja, Ahmedabad",
   description:
-    "Quick, painless ear piercing for babies, kids & adults and nose piercing in Chandkheda, Ahmedabad using single-use sterile cartridges & 18K/22K gold studs.",
+    "Quick, painless ear piercing for babies, kids & adults and nose piercing in Delhi Darwaja, Ahmedabad using single-use sterile cartridges & 18K/22K gold studs.",
 };
 
 export default async function PiercingPage() {
@@ -34,28 +34,28 @@ export default async function PiercingPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F4F4F5]">
+      <main className="flex-1 bg-[#F7F3EA]">
         {/* Hero */}
-        <section className="bg-[#0E0E0F] py-16 text-white border-b border-[#252528]">
+        <section className="bg-[#12100E] py-16 text-white border-b border-[#2B2620]">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
             <div>
-              <p className="text-xs uppercase tracking-[0.28em] text-[#C9A96E]">
-                Chandkheda&apos;s Most Trusted Piercing Studio
+              <p className="text-xs uppercase tracking-[0.28em] text-[#C59B38]">
+                Delhi Darwaja&apos;s Most Trusted Piercing Studio
               </p>
               <h1 className="mt-3 font-serif text-4xl font-medium sm:text-5xl">
                 Painless, Quick & Hygienic Ear & Nose Piercing
               </h1>
-              <p className="mt-4 text-sm leading-relaxed text-[#D9D9DB]">
-                Families across Ahmedabad trust Kamlesh Jewellers for gentle
+              <p className="mt-4 text-sm leading-relaxed text-[#EAE3D2]">
+                Families across Ahmedabad trust Shreenathji Jewellers for gentle
                 baby ear piercing, upper-ear helix styling, and nose piercing
                 using sealed single-use sterile cartridges and skin-safe 18K/22K
                 gold studs.
               </p>
             </div>
-            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#252528]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#2B2620]">
               <Image
                 src="/images/editorial/piercing-studio.webp"
-                alt="Hygienic sterile ear and nose piercing studio in Chandkheda"
+                alt="Hygienic sterile ear and nose piercing studio in Old City, Ahmedabad"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -69,7 +69,7 @@ export default async function PiercingPage() {
         <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-8">
             <div>
-              <h2 className="font-serif text-3xl font-medium text-[#0E0E0F]">
+              <h2 className="font-serif text-3xl font-medium text-[#12100E]">
                 Our 4-Step Clinical Hygiene Protocol
               </h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -99,10 +99,10 @@ export default async function PiercingPage() {
                   return (
                     <div
                       key={String(title)}
-                      className="border border-[#D9D9DB] bg-white p-5"
+                      className="border border-[#DFD6C0] bg-white p-5"
                     >
-                      <Ic className="h-5 w-5 text-[#C9A96E]" />
-                      <h3 className="mt-3 font-serif text-xl font-medium text-[#0E0E0F]">
+                      <Ic className="h-5 w-5 text-[#C59B38]" />
+                      <h3 className="mt-3 font-serif text-xl font-medium text-[#12100E]">
                         {String(title)}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-[#4A4A4F]">
@@ -115,11 +115,11 @@ export default async function PiercingPage() {
             </div>
 
             {/* Transparent Service Pricing */}
-            <div className="border border-[#D9D9DB] bg-white p-6">
-              <h3 className="font-serif text-2xl font-medium text-[#0E0E0F]">
+            <div className="border border-[#DFD6C0] bg-white p-6">
+              <h3 className="font-serif text-2xl font-medium text-[#12100E]">
                 Transparent Piercing Pricing
               </h3>
-              <div className="mt-4 divide-y divide-[#EFEFF1] text-sm">
+              <div className="mt-4 divide-y divide-[#EFE9DA] text-sm">
                 {[
                   ["Medical-Grade Sterile Ear Stud Piercing (Pair)", "₹600 + Stud"],
                   ["Kids / Infant Gentle Ear Piercing", "₹700 + Stud"],
@@ -128,8 +128,8 @@ export default async function PiercingPage() {
                   ["18K / 22K Gold Piercing Jewellery", "From ₹5,500 onwards"],
                 ].map(([svc, price]) => (
                   <div key={svc} className="flex justify-between py-3">
-                    <span className="text-[#1A1A1C]">{svc}</span>
-                    <span className="font-semibold text-[#0E0E0F]">{price}</span>
+                    <span className="text-[#1C1915]">{svc}</span>
+                    <span className="font-semibold text-[#12100E]">{price}</span>
                   </div>
                 ))}
               </div>
@@ -142,12 +142,12 @@ export default async function PiercingPage() {
         </section>
 
         {/* Piercing-Friendly Jewellery Grid */}
-        <section className="border-t border-[#D9D9DB] bg-white py-16">
+        <section className="border-t border-[#DFD6C0] bg-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#C9A96E]">
+            <p className="text-xs uppercase tracking-[0.25em] text-[#C59B38]">
               Skin-Safe 18K & 22K Collection
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-[#0E0E0F]">
+            <h2 className="mt-2 font-serif text-3xl font-medium text-[#12100E]">
               Piercing-Friendly Studs, Nose Pins & Baby Earrings
             </h2>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 sm:gap-6">

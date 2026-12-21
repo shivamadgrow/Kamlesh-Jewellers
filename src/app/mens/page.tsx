@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Men's Gold Chains, Kadas, Bracelets & Rings in Ahmedabad",
   description:
-    "Shop men's 22K gold rope & Indo-Italian chains, solid matte & engraved kadas, diamond signet rings, and pendants at Kamlesh Jewellers, Chandkheda.",
+    "Shop men's 22K gold rope & Indo-Italian chains, solid matte & engraved kadas, diamond signet rings, and pendants at Shreenathji Jewellers, Delhi Darwaja.",
 };
 
 export default function MensPage() {

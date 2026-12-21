@@ -53,7 +53,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#0E0E0F] text-[#D9D9DB] border-t border-[#252528]">
+    <footer className="bg-[#12100E] text-[#EAE3D2] border-t border-[#2B2620]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
@@ -61,27 +61,28 @@ export function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-white.png"
-              alt="Kamlesh Jewellers"
-              width={204}
-              height={48}
-              className="h-12 w-auto object-contain"
+              alt="Shreenathji Jewellers"
+              width={168}
+              height={154}
+              className="h-24 w-auto object-contain"
             />
-            <p className="text-sm leading-relaxed text-[#B8B8BA] max-w-sm">
-              Established jewellery house on IOC Road, Chandkheda, Ahmedabad —
-              celebrated for modern & heirloom gold, certified diamonds, custom
-              made-to-order creations, and painless hygienic piercing.
+            <p className="text-sm leading-relaxed text-[#C4BCA8] max-w-sm">
+              Established heritage jewellery house at 379, Old City, Delhi
+              Chakla, Delhi Darwaja, Ahmedabad — celebrated for modern &amp;
+              heirloom gold, certified diamonds, custom made-to-order creations,
+              and painless hygienic piercing.
             </p>
             <a
               href={settings.googleProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 border border-[#C9A96E]/40 bg-[#1A1A1C] px-4 py-2.5 transition hover:border-[#C9A96E]"
+              className="inline-flex items-center gap-3 border border-[#C59B38]/40 bg-[#1C1915] px-4 py-2.5 transition hover:border-[#C59B38]"
             >
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((i) => (
                   <Star
                     key={i}
-                    className="h-3.5 w-3.5 fill-[#C9A96E] text-[#C9A96E]"
+                    className="h-3.5 w-3.5 fill-[#C59B38] text-[#C59B38]"
                   />
                 ))}
               </div>
@@ -96,7 +97,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center border border-[#252528] text-[#B8B8BA] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+                className="flex h-9 w-9 items-center justify-center border border-[#2B2620] text-[#C4BCA8] transition hover:border-[#C59B38] hover:text-[#C59B38]"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
@@ -105,7 +106,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center border border-[#252528] text-[#B8B8BA] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+                className="flex h-9 w-9 items-center justify-center border border-[#2B2620] text-[#C4BCA8] transition hover:border-[#C59B38] hover:text-[#C59B38]"
               >
                 <FacebookIcon className="h-4 w-4" />
               </a>
@@ -114,7 +115,7 @@ export function Footer() {
 
           {/* Collections */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A96E]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B38]">
               Collections
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -132,7 +133,7 @@ export function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-[#B8B8BA] transition hover:text-[#C9A96E]"
+                    className="text-[#C4BCA8] transition hover:text-[#C59B38]"
                   >
                     {label}
                   </Link>
@@ -143,7 +144,7 @@ export function Footer() {
 
           {/* Services & Info */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A96E]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B38]">
               Atelier & Info
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -160,7 +161,7 @@ export function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-[#B8B8BA] transition hover:text-[#C9A96E]"
+                    className="text-[#C4BCA8] transition hover:text-[#C59B38]"
                   >
                     {label}
                   </Link>
@@ -171,16 +172,16 @@ export function Footer() {
 
           {/* Showroom & Newsletter */}
           <div className="lg:col-span-4 space-y-5">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A96E]">
-              Chandkheda Showroom
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B38]">
+              Delhi Darwaja Showroom
             </h3>
-            <div className="space-y-3 text-sm text-[#B8B8BA]">
+            <div className="space-y-3 text-sm text-[#C4BCA8]">
               <p className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C9A96E]" />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C59B38]" />
                 <span>{settings.address}</span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#C9A96E]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#C59B38]" />
                 <a
                   href={`tel:${settings.phone.replace(/\s+/g, "")}`}
                   className="hover:text-white"
@@ -189,7 +190,7 @@ export function Footer() {
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-[#C9A96E]" />
+                <Clock className="h-4 w-4 shrink-0 text-[#C59B38]" />
                 <span>{settings.openingHours}</span>
               </p>
             </div>
@@ -199,8 +200,8 @@ export function Footer() {
                 Private Previews & Festive Releases
               </p>
               {subscribed ? (
-                <p className="mt-2 flex items-center gap-2 text-xs text-[#C9A96E]">
-                  <Check className="h-4 w-4" /> Thank you for joining Kamlesh Privé.
+                <p className="mt-2 flex items-center gap-2 text-xs text-[#C59B38]">
+                  <Check className="h-4 w-4" /> Thank you for joining Shreenathji Privé.
                 </p>
               ) : (
                 <form onSubmit={handleNewsletter} className="mt-2.5 flex">
@@ -210,11 +211,11 @@ export function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your email address"
-                    className="flex-1 border border-[#2D2D31] bg-[#1A1A1C] px-3 py-2.5 text-xs text-white placeholder-[#7A7A7D] outline-none focus:border-[#C9A96E]"
+                    className="flex-1 border border-[#363028] bg-[#1C1915] px-3 py-2.5 text-xs text-white placeholder-[#7A7A7D] outline-none focus:border-[#C59B38]"
                   />
                   <button
                     type="submit"
-                    className="bg-[#C9A96E] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0E0E0F] transition hover:bg-[#B59150]"
+                    className="bg-[#C59B38] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#12100E] transition hover:bg-[#A88128]"
                   >
                     Join
                   </button>
@@ -224,16 +225,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#1A1A1C] pt-8 text-xs text-[#A1A1A6] sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#1C1915] pt-8 text-xs text-[#A1A1A6] sm:flex-row">
           <p>
             © {new Date().getFullYear()} {settings.brandName}. All rights reserved.
             BIS Hallmarked Fine Jewellery — Ahmedabad, Gujarat.
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/sitemap.xml" className="hover:text-[#C9A96E]">
+            <Link href="/sitemap.xml" className="hover:text-[#C59B38]">
               Sitemap
             </Link>
-            <Link href="/admin" className="hover:text-[#C9A96E]">
+            <Link href="/admin" className="hover:text-[#C59B38]">
               Admin Portal
             </Link>
           </div>

@@ -2,11 +2,11 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { NextRequest } from "next/server";
 
-const SESSION_COOKIE = "kj_admin_session";
+const SESSION_COOKIE = "snj_admin_session";
 
 function getJwtSecret(): Uint8Array {
   const secret =
-    process.env.JWT_SECRET || "kamlesh-jewellers-dev-jwt-secret-chandkheda-2026";
+    process.env.JWT_SECRET || "shreenathji-jewellers-dev-jwt-secret-ahmedabad-2026";
   return new TextEncoder().encode(secret);
 }
 

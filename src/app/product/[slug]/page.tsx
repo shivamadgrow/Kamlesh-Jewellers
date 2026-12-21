@@ -68,7 +68,7 @@ export default async function ProductPage({
   const related = relatedRaw.map((r) => enrichProduct(r, rateMap, gstPct));
 
   const SITE_URL =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://kamleshjewellers.in";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://shreenathjijewellers.in";
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -79,7 +79,7 @@ export default async function ProductPage({
     description: product.seoDescription,
     brand: {
       "@type": "Brand",
-      name: "Kamlesh Jewellers",
+      name: "Shreenathji Jewellers",
     },
     offers: {
       "@type": "Offer",
@@ -100,7 +100,7 @@ export default async function ProductPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
       <Header />
-      <main className="flex-1 bg-[#FAFAFA]">
+      <main className="flex-1 bg-[#FCFBF7]">
         <ProductDetailClient product={product} related={related} />
       </main>
       <Footer />

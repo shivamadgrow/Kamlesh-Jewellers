@@ -136,14 +136,14 @@ export function ShopCatalogClient({
 
   const filterPanel = (
     <div className="space-y-6 text-sm">
-      <div className="flex items-center justify-between border-b border-[#D9D9DB] pb-3">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0E0E0F]">
+      <div className="flex items-center justify-between border-b border-[#DFD6C0] pb-3">
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#12100E]">
           Refine Collection
         </span>
         <button
           type="button"
           onClick={resetFilters}
-          className="text-[11px] uppercase tracking-wider text-[#B59150] hover:underline"
+          className="text-[11px] uppercase tracking-wider text-[#A88128] hover:underline"
         >
           Reset
         </button>
@@ -157,7 +157,7 @@ export function ShopCatalogClient({
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="mt-2 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-xs text-[#0E0E0F] outline-none focus:border-[#C9A96E]"
+            className="mt-2 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-xs text-[#12100E] outline-none focus:border-[#C59B38]"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -181,8 +181,8 @@ export function ShopCatalogClient({
               onClick={() => setMetal(m)}
               className={`border px-3 py-1.5 text-xs transition ${
                 metal === m
-                  ? "border-[#0E0E0F] bg-[#0E0E0F] text-[#C9A96E]"
-                  : "border-[#D9D9DB] bg-white text-[#1A1A1C] hover:border-[#C9A96E]"
+                  ? "border-[#12100E] bg-[#12100E] text-[#C59B38]"
+                  : "border-[#DFD6C0] bg-white text-[#1C1915] hover:border-[#C59B38]"
               }`}
             >
               {m === "all" ? "All" : m}
@@ -198,7 +198,7 @@ export function ShopCatalogClient({
         <select
           value={purity}
           onChange={(e) => setPurity(e.target.value)}
-          className="mt-2 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-xs text-[#0E0E0F] outline-none focus:border-[#C9A96E]"
+          className="mt-2 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-xs text-[#12100E] outline-none focus:border-[#C59B38]"
         >
           <option value="all">All Purities</option>
           {purities.map((p) => (
@@ -216,7 +216,7 @@ export function ShopCatalogClient({
         <select
           value={priceRange}
           onChange={(e) => setPriceRange(e.target.value)}
-          className="mt-2 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-xs text-[#0E0E0F] outline-none focus:border-[#C9A96E]"
+          className="mt-2 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-xs text-[#12100E] outline-none focus:border-[#C59B38]"
         >
           <option value="all">Any Price</option>
           <option value="under-25k">Under ₹25,000</option>
@@ -233,7 +233,7 @@ export function ShopCatalogClient({
         <select
           value={weightRange}
           onChange={(e) => setWeightRange(e.target.value)}
-          className="mt-2 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-xs text-[#0E0E0F] outline-none focus:border-[#C9A96E]"
+          className="mt-2 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-xs text-[#12100E] outline-none focus:border-[#C59B38]"
         >
           <option value="all">Any Weight</option>
           <option value="under-5">Lightweight (&lt; 5g)</option>
@@ -250,7 +250,7 @@ export function ShopCatalogClient({
         <select
           value={occasion}
           onChange={(e) => setOccasion(e.target.value)}
-          className="mt-2 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-xs text-[#0E0E0F] outline-none focus:border-[#C9A96E]"
+          className="mt-2 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-xs text-[#12100E] outline-none focus:border-[#C59B38]"
         >
           <option value="all">All Occasions</option>
           {occasions.map((o) => (
@@ -268,7 +268,7 @@ export function ShopCatalogClient({
         <select
           value={gender}
           onChange={(e) => setGender(e.target.value)}
-          className="mt-2 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-xs text-[#0E0E0F] outline-none focus:border-[#C9A96E]"
+          className="mt-2 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-xs text-[#12100E] outline-none focus:border-[#C59B38]"
         >
           <option value="all">Everyone</option>
           <option value="Women">Women</option>
@@ -278,12 +278,12 @@ export function ShopCatalogClient({
         </select>
       </div>
 
-      <label className="flex cursor-pointer items-center gap-2.5 border border-[#D9D9DB] bg-white p-3 text-xs">
+      <label className="flex cursor-pointer items-center gap-2.5 border border-[#DFD6C0] bg-white p-3 text-xs">
         <input
           type="checkbox"
           checked={piercingOnly}
           onChange={(e) => setPiercingOnly(e.target.checked)}
-          className="accent-[#C9A96E]"
+          className="accent-[#C59B38]"
         />
         <span>Piercing-Friendly Pieces Only</span>
       </label>
@@ -293,7 +293,7 @@ export function ShopCatalogClient({
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       {/* Search + Sort Bar */}
-      <div className="mb-8 flex flex-col gap-4 border-b border-[#D9D9DB] pb-6 md:flex-row md:items-center md:justify-between">
+      <div className="mb-8 flex flex-col gap-4 border-b border-[#DFD6C0] pb-6 md:flex-row md:items-center md:justify-between">
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A7A7D]" />
           <input
@@ -301,7 +301,7 @@ export function ShopCatalogClient({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, SKU, mangalsutra, kundan, payal..."
-            className="w-full border border-[#D9D9DB] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#C9A96E]"
+            className="w-full border border-[#DFD6C0] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#C59B38]"
           />
         </div>
 
@@ -309,14 +309,14 @@ export function ShopCatalogClient({
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex items-center gap-2 border border-[#0E0E0F] px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] lg:hidden"
+            className="inline-flex items-center gap-2 border border-[#12100E] px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] lg:hidden"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span>Filters</span>
           </button>
 
           <span className="text-xs text-[#6B6B70]">
-            Showing <strong className="text-[#0E0E0F]">{filtered.length}</strong>{" "}
+            Showing <strong className="text-[#12100E]">{filtered.length}</strong>{" "}
             designs
           </span>
 
@@ -324,7 +324,7 @@ export function ShopCatalogClient({
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
             aria-label="Sort products"
-            className="border border-[#D9D9DB] bg-white px-3 py-2 text-xs text-[#0E0E0F] outline-none focus:border-[#C9A96E]"
+            className="border border-[#DFD6C0] bg-white px-3 py-2 text-xs text-[#12100E] outline-none focus:border-[#C59B38]"
           >
             <option value="featured">Sort: Curated Featured</option>
             <option value="newest">Sort: Newest Arrivals</option>
@@ -342,17 +342,17 @@ export function ShopCatalogClient({
         {/* Product Grid */}
         <div className="lg:col-span-9">
           {filtered.length === 0 ? (
-            <div className="border border-[#D9D9DB] bg-white p-12 text-center">
-              <p className="font-serif text-2xl text-[#0E0E0F]">
+            <div className="border border-[#DFD6C0] bg-white p-12 text-center">
+              <p className="font-serif text-2xl text-[#12100E]">
                 No matching pieces found
               </p>
               <p className="mt-2 text-sm text-[#6B6B70]">
-                Try clearing a filter or enquire with our Chandkheda atelier for
+                Try clearing a filter or enquire with our Delhi Darwaja atelier for
                 custom made-to-order options.
               </p>
               <button
                 onClick={resetFilters}
-                className="mt-5 bg-[#0E0E0F] px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-white hover:bg-[#C9A96E] hover:text-[#0E0E0F]"
+                className="mt-5 bg-[#12100E] px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-white hover:bg-[#C59B38] hover:text-[#12100E]"
               >
                 Reset All Filters
               </button>
@@ -370,7 +370,7 @@ export function ShopCatalogClient({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((c) => c + 16)}
-                    className="border border-[#0E0E0F] bg-white px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#0E0E0F] transition hover:bg-[#0E0E0F] hover:text-[#C9A96E]"
+                    className="border border-[#12100E] bg-white px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#12100E] transition hover:bg-[#12100E] hover:text-[#C59B38]"
                   >
                     Load More Designs ({filtered.length - visibleCount} remaining)
                   </button>
@@ -388,7 +388,7 @@ export function ShopCatalogClient({
             className="fixed inset-0 bg-black/50"
             onClick={() => setMobileFiltersOpen(false)}
           />
-          <div className="relative z-10 h-full w-80 max-w-[85vw] overflow-y-auto bg-[#F4F4F5] p-6 shadow-2xl">
+          <div className="relative z-10 h-full w-80 max-w-[85vw] overflow-y-auto bg-[#F7F3EA] p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <span className="font-serif text-xl font-medium">Filters</span>
               <button onClick={() => setMobileFiltersOpen(false)}>

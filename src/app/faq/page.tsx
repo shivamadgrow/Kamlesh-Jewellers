@@ -6,13 +6,13 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions — Purity, Piercing & Custom Orders",
   description:
-    "Answers to common questions about BIS HUID gold hallmarking, painless ear & nose piercing in Chandkheda, custom jewellery turnaround, and old gold exchange.",
+    "Answers to common questions about BIS HUID gold hallmarking, painless ear & nose piercing in Old City, Ahmedabad, custom jewellery turnaround, and old gold exchange.",
 };
 
 const FAQS = [
   {
-    q: "Are all gold ornaments at Kamlesh Jewellers BIS HUID Hallmarked?",
-    a: "Yes. All 22K (916), 18K (750), and 14K (585) gold jewellery carries official BIS HUID hallmarking. You can verify the 6-digit HUID code live on the BIS Care app at our Chandkheda counter.",
+    q: "Are all gold ornaments at Shreenathji Jewellers BIS HUID Hallmarked?",
+    a: "Yes. All 22K (916), 18K (750), and 14K (585) gold jewellery carries official BIS HUID hallmarking. You can verify the 6-digit HUID code live on the BIS Care app at our Delhi Darwaja counter.",
   },
   {
     q: "Is ear and nose piercing truly painless and hygienic for babies and kids?",
@@ -27,8 +27,8 @@ const FAQS = [
     a: "Yes, we offer transparent old gold valuation tested in your presence with fair rates toward new gold, diamond, or custom purchases.",
   },
   {
-    q: "What are your showroom hours in Chandkheda?",
-    a: "We are open daily from 10:00 AM to 9:00 PM at Shop No. D-75, Chandannagar Society, Bhaktinagar, IOC Road, Chandkheda, Ahmedabad 382424.",
+    q: "What are your showroom hours in Old City, Ahmedabad?",
+    a: "We are open daily from 10:00 AM to 9:00 PM at 379, Old City, Delhi Chakla, Delhi darwaja, Ahmedabad 380001.",
   },
 ];
 
@@ -53,10 +53,10 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Header />
-      <main className="flex-1 bg-[#F4F4F5]">
-        <section className="bg-[#0E0E0F] py-14 text-white">
+      <main className="flex-1 bg-[#F7F3EA]">
+        <section className="bg-[#12100E] py-14 text-white">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#C9A96E]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C59B38]">
               Client Assistance
             </p>
             <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
@@ -70,9 +70,9 @@ export default function FaqPage() {
             <details
               key={item.q}
               open
-              className="border border-[#D9D9DB] bg-white p-6"
+              className="border border-[#DFD6C0] bg-white p-6"
             >
-              <summary className="cursor-pointer font-serif text-xl font-medium text-[#0E0E0F]">
+              <summary className="cursor-pointer font-serif text-xl font-medium text-[#12100E]">
                 {item.q}
               </summary>
               <p className="mt-3 text-sm leading-relaxed text-[#4A4A4F]">

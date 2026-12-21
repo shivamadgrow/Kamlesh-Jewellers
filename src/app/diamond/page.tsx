@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Certified Diamond Jewellery & Solitaires in Ahmedabad",
   description:
-    "Discover IGI-certified VVS-EF solitaire rings, engagement bands, diamond earrings, tennis bracelets, and contemporary diamond mangalsutras at Kamlesh Jewellers.",
+    "Discover IGI-certified VVS-EF solitaire rings, engagement bands, diamond earrings, tennis bracelets, and contemporary diamond mangalsutras at Shreenathji Jewellers.",
 };
 
 export default function DiamondPage() {
@@ -31,7 +31,7 @@ export default function DiamondPage() {
           },
           {
             title: "Custom Ring Sizing & Upgrades",
-            detail: "Complimentary sizing consultation and lifetime ultrasonic cleaning at Chandkheda.",
+            detail: "Complimentary sizing consultation and lifetime ultrasonic cleaning at Delhi Darwaja.",
           },
         ],
         subCategories: [

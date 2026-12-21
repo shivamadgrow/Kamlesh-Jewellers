@@ -5,9 +5,9 @@ import { CollectionPageTemplate } from "@/components/CollectionPageTemplate";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "22K & 18K Gold Jewellery in Chandkheda, Ahmedabad",
+  title: "22K & 18K Gold Jewellery in Delhi Darwaja, Ahmedabad",
   description:
-    "Shop BIS HUID Hallmarked 22K gold necklaces, mangalsutras, jhumkas, chandbalis, bangles, chains, temple sets & 24K coins at Kamlesh Jewellers, Chandkheda.",
+    "Shop BIS HUID Hallmarked 22K gold necklaces, mangalsutras, jhumkas, chandbalis, bangles, chains, temple sets & 24K coins at Shreenathji Jewellers, Delhi Darwaja.",
 };
 
 export default function GoldPage() {

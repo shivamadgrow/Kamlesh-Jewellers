@@ -25,32 +25,32 @@ const jost = Jost({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://kamleshjewellers.in";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://shreenathjijewellers.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kamlesh Jewellers | Gold, Diamond & Silver Jewellery in Chandkheda, Ahmedabad",
-    template: "%s | Kamlesh Jewellers Chandkheda",
+    default: "Shreenathji Jewellers | Gold, Diamond & Silver Jewellery in Delhi Darwaja, Ahmedabad",
+    template: "%s | Shreenathji Jewellers Delhi Darwaja",
   },
   description:
-    "Established jewellery showroom in Chandkheda, Ahmedabad offering 22K BIS Hallmarked Gold, IGI Certified Diamonds, Pure Silver, Custom Jewellery & Hygienic Painless Piercing. Rated 4.9★ (2,659+ reviews).",
+    "Established jewellery showroom in Delhi Darwaja, Ahmedabad offering 22K BIS Hallmarked Gold, IGI Certified Diamonds, Pure Silver, Custom Jewellery & Hygienic Painless Piercing. Rated 4.9★ (2,659+ reviews).",
   keywords: [
-    "jewellery shop in Chandkheda",
+    "jewellery shop in Old City, Ahmedabad",
     "jewellers in Ahmedabad",
     "gold jewellery Ahmedabad",
-    "silver jewellery Chandkheda",
+    "silver jewellery Delhi Darwaja",
     "diamond jewellery Ahmedabad",
     "custom jewellery Ahmedabad",
-    "ear piercing in Chandkheda",
-    "Kamlesh Jewellers",
+    "ear piercing in Old City, Ahmedabad",
+    "Shreenathji Jewellers",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Kamlesh Jewellers",
-    title: "Kamlesh Jewellers — Fine Gold, Silver & Diamond Atelier in Chandkheda, Ahmedabad",
+    siteName: "Shreenathji Jewellers",
+    title: "Shreenathji Jewellers — Fine Gold, Silver & Diamond Atelier in Delhi Darwaja, Ahmedabad",
     description:
       "Unique modern & bridal jewellery, custom made-to-order designs, and painless hygienic ear & nose piercing. Rated 4.9★ by 2,659+ families.",
     images: [
@@ -58,17 +58,17 @@ export const metadata: Metadata = {
         url: "/images/editorial/hero-gold.webp",
         width: 1600,
         height: 900,
-        alt: "Kamlesh Jewellers 22K Gold & Diamond Collection",
+        alt: "Shreenathji Jewellers 22K Gold & Diamond Collection",
       },
     ],
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=2", sizes: "any" },
-      { url: "/icon.png?v=2", type: "image/png" },
+      { url: "/favicon.ico?v=3", sizes: "any" },
+      { url: "/icon.png?v=3", type: "image/png" },
     ],
-    shortcut: "/favicon.ico?v=2",
-    apple: "/apple-icon.png?v=2",
+    shortcut: "/favicon.ico?v=3",
+    apple: "/apple-icon.png?v=3",
   },
 };
 
@@ -82,24 +82,24 @@ export default async function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "JewelryStore",
-    name: settings?.brandName || "Kamlesh Jewellers",
+    name: settings?.brandName || "Shreenathji Jewellers",
     image: `${SITE_URL}/images/editorial/hero-gold.webp`,
     logo: `${SITE_URL}/images/logo-dark.png`,
     url: SITE_URL,
-    telephone: settings?.phone || "+91 93751 66133",
+    telephone: settings?.phone || "094290 62804",
     priceRange: "₹₹ - ₹₹₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Shop No. D-75, Chandannagar Society, Bhaktinagar, IOC Road, Chandkheda",
+      streetAddress: "379, Old City, Delhi Chakla, Delhi darwaja",
       addressLocality: "Ahmedabad",
       addressRegion: "Gujarat",
-      postalCode: "382424",
+      postalCode: "380001",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 23.1116,
-      longitude: 72.5877,
+      latitude: 23.0355,
+      longitude: 72.5835,
     },
     openingHoursSpecification: [
       {
@@ -129,7 +129,7 @@ export default async function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${inter.variable} ${jost.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#0E0E0F] antialiased selection:bg-[#C9A96E]/25 selection:text-[#0E0E0F]">
+      <body className="min-h-screen flex flex-col bg-[#FCFBF7] text-[#12100E] antialiased selection:bg-[#C59B38]/25 selection:text-[#12100E]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

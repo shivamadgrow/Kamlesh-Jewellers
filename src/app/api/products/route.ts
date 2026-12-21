@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const sku = String(body.sku || `KJ-${Date.now().toString().slice(-6)}`).trim().toUpperCase();
+    const sku = String(body.sku || `SNJ-${Date.now().toString().slice(-6)}`).trim().toUpperCase();
     const name = String(body.name || "").trim();
     if (!name || !body.categoryId) {
       return NextResponse.json(

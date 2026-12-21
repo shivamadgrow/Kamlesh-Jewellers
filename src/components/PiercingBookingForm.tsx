@@ -38,18 +38,18 @@ export function PiercingBookingForm() {
 
   const waUrl = buildWhatsAppUrl(
     settings.whatsapp,
-    `Hello Kamlesh Jewellers, I would like to book a hygienic piercing slot:\nName: ${form.name}\nService: ${form.piercingType}\nDate: ${form.preferredDate} at ${form.preferredTime}`
+    `Hello Shreenathji Jewellers, I would like to book a hygienic piercing slot:\nName: ${form.name}\nService: ${form.piercingType}\nDate: ${form.preferredDate} at ${form.preferredTime}`
   );
 
   if (submitted) {
     return (
-      <div className="border border-[#C9A96E] bg-white p-8 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-[#C9A96E]" />
-        <h3 className="mt-4 font-serif text-3xl text-[#0E0E0F]">
+      <div className="border border-[#C59B38] bg-white p-8 text-center">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-[#C59B38]" />
+        <h3 className="mt-4 font-serif text-3xl text-[#12100E]">
           Piercing Appointment Booked
         </h3>
         <p className="mt-2 text-sm text-[#4A4A4F]">
-          We have reserved your hygienic piercing slot at our Chandkheda
+          We have reserved your hygienic piercing slot at our Delhi Darwaja
           showroom ({form.preferredDate || "Requested Date"} •{" "}
           {form.preferredTime}).
         </p>
@@ -57,7 +57,7 @@ export function PiercingBookingForm() {
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 bg-[#0E0E0F] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0E0E0F]"
+          className="mt-6 inline-flex items-center gap-2 bg-[#12100E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
         >
           <MessageCircle className="h-4 w-4" />
           <span>Confirm on WhatsApp</span>
@@ -69,9 +69,9 @@ export function PiercingBookingForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 border border-[#D9D9DB] bg-white p-6 sm:p-8"
+      className="space-y-4 border border-[#DFD6C0] bg-white p-6 sm:p-8"
     >
-      <h2 className="font-serif text-3xl font-medium text-[#0E0E0F]">
+      <h2 className="font-serif text-3xl font-medium text-[#12100E]">
         Book Your Piercing Slot
       </h2>
       <p className="text-xs text-[#6B6B70]">
@@ -85,7 +85,7 @@ export function PiercingBookingForm() {
           placeholder="Your Name / Parent's Name *"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="w-full border border-[#D9D9DB] px-3.5 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+          className="w-full border border-[#DFD6C0] px-3.5 py-2.5 text-sm outline-none focus:border-[#C59B38]"
         />
         <input
           required
@@ -93,7 +93,7 @@ export function PiercingBookingForm() {
           placeholder="Phone / WhatsApp Number *"
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
-          className="w-full border border-[#D9D9DB] px-3.5 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+          className="w-full border border-[#DFD6C0] px-3.5 py-2.5 text-sm outline-none focus:border-[#C59B38]"
         />
       </div>
 
@@ -104,7 +104,7 @@ export function PiercingBookingForm() {
         <select
           value={form.piercingType}
           onChange={(e) => setForm({ ...form, piercingType: e.target.value })}
-          className="mt-1.5 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+          className="mt-1.5 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
         >
           <option>Ear Lobe Piercing (Adult)</option>
           <option>Kids / Baby Ear Piercing (Painless Cartridge)</option>
@@ -124,7 +124,7 @@ export function PiercingBookingForm() {
             type="date"
             value={form.preferredDate}
             onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
-            className="mt-1.5 w-full border border-[#D9D9DB] px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+            className="mt-1.5 w-full border border-[#DFD6C0] px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
           />
         </div>
         <div>
@@ -134,7 +134,7 @@ export function PiercingBookingForm() {
           <select
             value={form.preferredTime}
             onChange={(e) => setForm({ ...form, preferredTime: e.target.value })}
-            className="mt-1.5 w-full border border-[#D9D9DB] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+            className="mt-1.5 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
           >
             <option>10:30 AM</option>
             <option>11:30 AM</option>
@@ -151,13 +151,13 @@ export function PiercingBookingForm() {
         placeholder="Child's age (if baby piercing), preferred stud style (18K/22K gold or diamond)..."
         value={form.message}
         onChange={(e) => setForm({ ...form, message: e.target.value })}
-        className="w-full border border-[#D9D9DB] px-3.5 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+        className="w-full border border-[#DFD6C0] px-3.5 py-2.5 text-sm outline-none focus:border-[#C59B38]"
       />
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-[#0E0E0F] py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A96E] transition hover:bg-[#C9A96E] hover:text-[#0E0E0F]"
+        className="w-full bg-[#12100E] py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B38] transition hover:bg-[#C59B38] hover:text-[#12100E]"
       >
         {submitting ? "Reserving Slot..." : "Reserve Hygienic Piercing Slot"}
       </button>

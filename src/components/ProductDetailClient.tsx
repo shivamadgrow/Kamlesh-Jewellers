@@ -54,11 +54,11 @@ export function ProductDetailClient({
   const shareUrl =
     typeof window !== "undefined"
       ? window.location.href
-      : `https://kamleshjewellers.in/product/${product.slug}`;
+      : `https://shreenathjijewellers.in/product/${product.slug}`;
 
   const waUrl = buildWhatsAppUrl(
     settings.whatsapp,
-    `Hello Kamlesh Jewellers, I would like to enquire about:\n*${product.name}*\nSKU: ${product.sku}\nMetal: ${product.purity} ${product.metal}\nWeight: ${product.weightGrams}g\nApprox Price: ${formatINR(product.finalPrice)}\nLink: ${shareUrl}`
+    `Hello Shreenathji Jewellers, I would like to enquire about:\n*${product.name}*\nSKU: ${product.sku}\nMetal: ${product.purity} ${product.metal}\nWeight: ${product.weightGrams}g\nApprox Price: ${formatINR(product.finalPrice)}\nLink: ${shareUrl}`
   );
 
   const handleShare = async () => {
@@ -66,7 +66,7 @@ export function ProductDetailClient({
       if (navigator.share) {
         await navigator.share({
           title: product.name,
-          text: `${product.name} (${product.purity} ${product.metal}) at Kamlesh Jewellers`,
+          text: `${product.name} (${product.purity} ${product.metal}) at Shreenathji Jewellers`,
           url: shareUrl,
         });
       } else {
@@ -97,22 +97,22 @@ export function ProductDetailClient({
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       {/* Breadcrumb */}
       <nav className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#6B6B70]">
-        <Link href="/" className="hover:text-[#0E0E0F]">
+        <Link href="/" className="hover:text-[#12100E]">
           Home
         </Link>
         <span>/</span>
-        <Link href={`/${product.categorySlug}`} className="hover:text-[#0E0E0F]">
+        <Link href={`/${product.categorySlug}`} className="hover:text-[#12100E]">
           {product.categoryName}
         </Link>
         <span>/</span>
-        <span className="text-[#0E0E0F] font-medium">{product.name}</span>
+        <span className="text-[#12100E] font-medium">{product.name}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Image Gallery with Interactive Lens Zoom */}
         <div className="lg:col-span-6 space-y-4">
           <div
-            className="relative aspect-square w-full cursor-zoom-in overflow-hidden border border-[#E5E5E7] bg-[#EFEFF1]"
+            className="relative aspect-square w-full cursor-zoom-in overflow-hidden border border-[#E8E0CD] bg-[#EFE9DA]"
             onMouseEnter={() => setZoomed(true)}
             onMouseLeave={() => setZoomed(false)}
             onMouseMove={(e) => {
@@ -136,8 +136,8 @@ export function ProductDetailClient({
               }`}
             />
             {product.isPiercingFriendly && (
-              <span className="absolute left-3 top-3 inline-flex items-center gap-1 bg-white/95 px-3 py-1 text-[11px] font-medium text-[#0E0E0F] shadow-xs">
-                <Sparkles className="h-3 w-3 text-[#C9A96E]" /> Piercing Friendly
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1 bg-white/95 px-3 py-1 text-[11px] font-medium text-[#12100E] shadow-xs">
+                <Sparkles className="h-3 w-3 text-[#C59B38]" /> Piercing Friendly
               </span>
             )}
           </div>
@@ -148,10 +148,10 @@ export function ProductDetailClient({
                 <button
                   key={`${img}-${i}`}
                   onClick={() => setActiveIdx(i)}
-                  className={`relative h-20 w-20 overflow-hidden border bg-[#EFEFF1] transition ${
+                  className={`relative h-20 w-20 overflow-hidden border bg-[#EFE9DA] transition ${
                     i === activeIdx
-                      ? "border-[#C9A96E] ring-1 ring-[#C9A96E]"
-                      : "border-[#D9D9DB] opacity-75 hover:opacity-100"
+                      ? "border-[#C59B38] ring-1 ring-[#C59B38]"
+                      : "border-[#DFD6C0] opacity-75 hover:opacity-100"
                   }`}
                 >
                   <Image
@@ -170,12 +170,12 @@ export function ProductDetailClient({
         {/* Product Specifications & Actions */}
         <div className="lg:col-span-6 space-y-6">
           <div>
-            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-[#C9A96E]">
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-[#C59B38]">
               <span>{product.subCategory}</span>
               <span>•</span>
               <span className="text-[#7A7A7D]">SKU: {product.sku}</span>
             </div>
-            <h1 className="mt-2 font-serif text-3xl font-medium text-[#0E0E0F] sm:text-4xl">
+            <h1 className="mt-2 font-serif text-3xl font-medium text-[#12100E] sm:text-4xl">
               {product.name}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#4A4A4F]">
@@ -184,17 +184,17 @@ export function ProductDetailClient({
           </div>
 
           {/* Price Box */}
-          <div className="border border-[#D9D9DB] bg-white p-6">
+          <div className="border border-[#DFD6C0] bg-white p-6">
             <div className="flex items-baseline justify-between">
               <div>
                 <span className="text-xs uppercase tracking-[0.18em] text-[#7A7A7D]">
                   Estimated Showroom Price
                 </span>
-                <p className="mt-1 font-serif text-4xl font-semibold text-[#0E0E0F]">
+                <p className="mt-1 font-serif text-4xl font-semibold text-[#12100E]">
                   {formatINR(product.finalPrice)}
                 </p>
               </div>
-              <span className="border border-[#C9A96E]/50 bg-[#C9A96E]/10 px-3 py-1 text-xs font-medium text-[#0E0E0F]">
+              <span className="border border-[#C59B38]/50 bg-[#C59B38]/10 px-3 py-1 text-xs font-medium text-[#12100E]">
                 {product.stockStatus === "MADE_TO_ORDER"
                   ? "Made to Order (10–15 Days)"
                   : "Available in Showroom"}
@@ -202,7 +202,7 @@ export function ProductDetailClient({
             </div>
 
             {/* Transparent Price Breakdown */}
-            <div className="mt-5 space-y-2 border-t border-[#EFEFF1] pt-4 text-xs text-[#4A4A4F]">
+            <div className="mt-5 space-y-2 border-t border-[#EFE9DA] pt-4 text-xs text-[#4A4A4F]">
               <div className="flex justify-between">
                 <span>
                   Metal Value ({product.weightGrams}g × {product.purity}{" "}
@@ -237,11 +237,11 @@ export function ProductDetailClient({
               ["Wearer", product.gender],
               ["Certification", "BIS HUID Hallmarked"],
             ].map(([label, val]) => (
-              <div key={label} className="border border-[#E5E5E7] bg-[#F4F4F5] p-3">
+              <div key={label} className="border border-[#E8E0CD] bg-[#F7F3EA] p-3">
                 <span className="block text-[10px] uppercase tracking-widest text-[#7A7A7D]">
                   {label}
                 </span>
-                <span className="mt-1 block font-medium text-[#0E0E0F]">
+                <span className="mt-1 block font-medium text-[#12100E]">
                   {val}
                 </span>
               </div>
@@ -261,7 +261,7 @@ export function ProductDetailClient({
                   body: JSON.stringify({ event: "whatsapp" }),
                 }).catch(() => {});
               }}
-              className="flex flex-1 items-center justify-center gap-2 bg-[#0E0E0F] px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A96E] transition hover:bg-[#C9A96E] hover:text-[#0E0E0F]"
+              className="flex flex-1 items-center justify-center gap-2 bg-[#12100E] px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B38] transition hover:bg-[#C59B38] hover:text-[#12100E]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Enquire on WhatsApp</span>
@@ -270,7 +270,7 @@ export function ProductDetailClient({
             <button
               type="button"
               onClick={() => setVisitOpen(true)}
-              className="flex flex-1 items-center justify-center gap-2 border border-[#0E0E0F] bg-white px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#0E0E0F] transition hover:border-[#C9A96E] hover:text-[#B59150]"
+              className="flex flex-1 items-center justify-center gap-2 border border-[#12100E] bg-white px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#12100E] transition hover:border-[#C59B38] hover:text-[#A88128]"
             >
               <Calendar className="h-4 w-4" />
               <span>Book Store Visit</span>
@@ -278,15 +278,15 @@ export function ProductDetailClient({
           </div>
 
           {/* Wishlist & Share */}
-          <div className="flex items-center gap-4 border-b border-[#E5E5E7] pb-6 text-xs">
+          <div className="flex items-center gap-4 border-b border-[#E8E0CD] pb-6 text-xs">
             <button
               type="button"
               onClick={() => toggleWishlist(product.id)}
-              className="inline-flex items-center gap-2 text-[#1A1A1C] hover:text-[#B59150]"
+              className="inline-flex items-center gap-2 text-[#1C1915] hover:text-[#A88128]"
             >
               <Heart
                 className={`h-4 w-4 ${
-                  wishlisted ? "fill-[#C9A96E] text-[#C9A96E]" : ""
+                  wishlisted ? "fill-[#C59B38] text-[#C59B38]" : ""
                 }`}
               />
               <span>{wishlisted ? "Saved in Wishlist" : "Add to Wishlist"}</span>
@@ -295,7 +295,7 @@ export function ProductDetailClient({
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-2 text-[#1A1A1C] hover:text-[#B59150]"
+              className="inline-flex items-center gap-2 text-[#1C1915] hover:text-[#A88128]"
             >
               {copied ? (
                 <>
@@ -313,15 +313,15 @@ export function ProductDetailClient({
 
           {/* Full Story & Trust */}
           <div className="space-y-3 text-sm leading-relaxed text-[#4A4A4F]">
-            <h2 className="font-serif text-xl font-medium text-[#0E0E0F]">
+            <h2 className="font-serif text-xl font-medium text-[#12100E]">
               Craftsmanship & Assurance
             </h2>
             <p>{product.description}</p>
-            <div className="flex items-center gap-2 pt-2 text-xs text-[#0E0E0F]">
-              <ShieldCheck className="h-4 w-4 text-[#C9A96E]" />
+            <div className="flex items-center gap-2 pt-2 text-xs text-[#12100E]">
+              <ShieldCheck className="h-4 w-4 text-[#C59B38]" />
               <span>
-                100% Old Gold Exchange Value & Lifetime Cleaning at Kamlesh
-                Jewellers, Chandkheda.
+                100% Old Gold Exchange Value &amp; Lifetime Cleaning at
+                Shreenathji Jewellers, Old City, Delhi Darwaja.
               </span>
             </div>
           </div>
@@ -330,8 +330,8 @@ export function ProductDetailClient({
 
       {/* Related Products */}
       {related.length > 0 && (
-        <section className="mt-20 border-t border-[#D9D9DB] pt-14">
-          <h2 className="font-serif text-3xl font-medium text-[#0E0E0F]">
+        <section className="mt-20 border-t border-[#DFD6C0] pt-14">
+          <h2 className="font-serif text-3xl font-medium text-[#12100E]">
             You May Also Adore
           </h2>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
@@ -345,34 +345,34 @@ export function ProductDetailClient({
       {/* Book Store Visit Modal */}
       {visitOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-md border border-[#C9A96E]/40 bg-white p-7 shadow-2xl">
+          <div className="relative w-full max-w-md border border-[#C59B38]/40 bg-white p-7 shadow-2xl">
             <button
               onClick={() => {
                 setVisitOpen(false);
                 setVisitSent(false);
               }}
               aria-label="Close modal"
-              className="absolute right-4 top-4 text-[#7A7A7D] hover:text-[#0E0E0F]"
+              className="absolute right-4 top-4 text-[#7A7A7D] hover:text-[#12100E]"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <h3 className="font-serif text-2xl font-medium text-[#0E0E0F]">
+            <h3 className="font-serif text-2xl font-medium text-[#12100E]">
               Book Private Viewing
             </h3>
             <p className="mt-1 text-xs text-[#6B6B70]">
-              Reserve &ldquo;{product.name}&rdquo; at our IOC Road, Chandkheda
+              Reserve &ldquo;{product.name}&rdquo; at our Old City, Delhi Chakla, Delhi Darwaja
               showroom.
             </p>
 
             {visitSent ? (
-              <div className="mt-6 border border-[#C9A96E] bg-[#F4F4F5] p-5 text-center">
-                <Check className="mx-auto h-7 w-7 text-[#B59150]" />
-                <p className="mt-2 font-serif text-xl text-[#0E0E0F]">
+              <div className="mt-6 border border-[#C59B38] bg-[#F7F3EA] p-5 text-center">
+                <Check className="mx-auto h-7 w-7 text-[#A88128]" />
+                <p className="mt-2 font-serif text-xl text-[#12100E]">
                   Appointment Reserved
                 </p>
                 <p className="mt-1 text-xs text-[#6B6B70]">
-                  Our Chandkheda team will confirm your slot shortly on WhatsApp.
+                  Our Delhi Darwaja team will confirm your slot shortly on WhatsApp.
                 </p>
               </div>
             ) : (
@@ -385,7 +385,7 @@ export function ProductDetailClient({
                   onChange={(e) =>
                     setVisitForm({ ...visitForm, name: e.target.value })
                   }
-                  className="w-full border border-[#D9D9DB] px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+                  className="w-full border border-[#DFD6C0] px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
                 />
                 <input
                   required
@@ -395,7 +395,7 @@ export function ProductDetailClient({
                   onChange={(e) =>
                     setVisitForm({ ...visitForm, phone: e.target.value })
                   }
-                  className="w-full border border-[#D9D9DB] px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+                  className="w-full border border-[#DFD6C0] px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
                 />
                 <div className="grid grid-cols-2 gap-3">
                   <input
@@ -408,7 +408,7 @@ export function ProductDetailClient({
                         preferredDate: e.target.value,
                       })
                     }
-                    className="w-full border border-[#D9D9DB] px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+                    className="w-full border border-[#DFD6C0] px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
                   />
                   <select
                     value={visitForm.preferredTime}
@@ -418,7 +418,7 @@ export function ProductDetailClient({
                         preferredTime: e.target.value,
                       })
                     }
-                    className="w-full border border-[#D9D9DB] px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+                    className="w-full border border-[#DFD6C0] px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
                   >
                     <option>10:30 AM</option>
                     <option>12:00 PM</option>
@@ -434,11 +434,11 @@ export function ProductDetailClient({
                   onChange={(e) =>
                     setVisitForm({ ...visitForm, message: e.target.value })
                   }
-                  className="w-full border border-[#D9D9DB] px-3 py-2.5 text-sm outline-none focus:border-[#C9A96E]"
+                  className="w-full border border-[#DFD6C0] px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
                 />
                 <button
                   type="submit"
-                  className="w-full bg-[#0E0E0F] py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A96E] transition hover:bg-[#C9A96E] hover:text-[#0E0E0F]"
+                  className="w-full bg-[#12100E] py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B38] transition hover:bg-[#C59B38] hover:text-[#12100E]"
                 >
                   Confirm Showroom Visit
                 </button>

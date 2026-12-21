@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms & Conditions for Kamlesh Jewellers, Chandkheda, Ahmedabad.",
+  description: "Terms & Conditions for Shreenathji Jewellers, Delhi Darwaja, Ahmedabad.",
 };
 
 export default function TermsPage() {
@@ -13,12 +13,12 @@ export default function TermsPage() {
     <>
       <Header />
       <main className="flex-1 bg-white">
-        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 space-y-5 text-sm leading-relaxed text-[#252528]">
-          <h1 className="font-serif text-4xl font-medium text-[#0E0E0F]">
+        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 space-y-5 text-sm leading-relaxed text-[#2B2620]">
+          <h1 className="font-serif text-4xl font-medium text-[#12100E]">
             Terms &amp; Conditions
           </h1>
           <p className="text-xs text-[#6B6B70]">
-            Kamlesh Jewellers • Shop No. D-75, IOC Road, Chandkheda, Ahmedabad 382424
+            Shreenathji Jewellers • Shop No. D-75, Old City, Delhi Chakla, Delhi Darwaja, Ahmedabad 380001
           </p>
           <p>
             All jewellery prices shown on this catalog are dynamic estimates
