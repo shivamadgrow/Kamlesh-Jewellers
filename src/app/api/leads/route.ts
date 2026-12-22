@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
     return new NextResponse(csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="shreenathji-jewellers-leads.csv"`,
+        "Content-Disposition": `attachment; filename="rajendra-jewellers-leads.csv"`,
       },
     });
   }

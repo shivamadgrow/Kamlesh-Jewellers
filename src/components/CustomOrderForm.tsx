@@ -73,18 +73,18 @@ export function CustomOrderForm() {
 
   const waUrl = buildWhatsAppUrl(
     settings.whatsapp,
-    `Hello Shreenathji Jewellers, I submitted a custom jewellery request:\nName: ${form.name}\nMetal: ${form.metalPreference}\nBudget: ${form.budgetRange}\nOccasion: ${form.occasion}\nNotes: ${form.message}`
+    `Hello Rajendra Jewellers Pvt. Ltd., I submitted a custom jewellery request:\nName: ${form.name}\nMetal: ${form.metalPreference}\nBudget: ${form.budgetRange}\nOccasion: ${form.occasion}\nNotes: ${form.message}`
   );
 
   if (submitted) {
     return (
-      <div className="border border-[#C59B38] bg-white p-8 text-center shadow-sm">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-[#C59B38]" />
-        <h3 className="mt-4 font-serif text-3xl text-[#12100E]">
+      <div className="border border-[#F0A514] bg-white p-8 text-center shadow-sm">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-[#F0A514]" />
+        <h3 className="mt-4 font-serif text-3xl text-[#0F2D32]">
           Bespoke Request Received
         </h3>
         <p className="mt-2 text-sm text-[#4A4A4F]">
-          Thank you, {form.name}. Our Delhi Darwaja master designer will review your
+          Thank you, {form.name}. Our Ellisbridge master designer will review your
           design brief and respond shortly with weight & CAD timelines.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -92,14 +92,14 @@ export function CustomOrderForm() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#12100E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
+            className="inline-flex items-center gap-2 bg-[#0F2D32] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0A514] hover:bg-[#F0A514] hover:text-[#0F2D32]"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Continue on WhatsApp</span>
           </a>
           <button
             onClick={() => setSubmitted(false)}
-            className="border border-[#DFD6C0] px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#12100E]"
+            className="border border-[#CEDAD8] px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#0F2D32]"
           >
             Submit Another
           </button>
@@ -111,9 +111,9 @@ export function CustomOrderForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 border border-[#DFD6C0] bg-white p-6 sm:p-8"
+      className="space-y-5 border border-[#CEDAD8] bg-white p-6 sm:p-8"
     >
-      <h2 className="font-serif text-3xl font-medium text-[#12100E]">
+      <h2 className="font-serif text-3xl font-medium text-[#0F2D32]">
         Request a Custom Creation
       </h2>
       <p className="text-xs text-[#6B6B70]">
@@ -137,7 +137,7 @@ export function CustomOrderForm() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="e.g., Hetvi Patel"
-            className="mt-1.5 w-full border border-[#DFD6C0] px-3.5 py-2.5 text-sm outline-none focus:border-[#C59B38]"
+            className="mt-1.5 w-full border border-[#CEDAD8] px-3.5 py-2.5 text-sm outline-none focus:border-[#F0A514]"
           />
         </div>
         <div>
@@ -150,7 +150,7 @@ export function CustomOrderForm() {
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             placeholder="+91 98..."
-            className="mt-1.5 w-full border border-[#DFD6C0] px-3.5 py-2.5 text-sm outline-none focus:border-[#C59B38]"
+            className="mt-1.5 w-full border border-[#CEDAD8] px-3.5 py-2.5 text-sm outline-none focus:border-[#F0A514]"
           />
         </div>
       </div>
@@ -165,7 +165,7 @@ export function CustomOrderForm() {
             onChange={(e) =>
               setForm({ ...form, metalPreference: e.target.value })
             }
-            className="mt-1.5 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
+            className="mt-1.5 w-full border border-[#CEDAD8] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#F0A514]"
           >
             <option>22K Yellow Gold</option>
             <option>18K Gold + VVS Diamonds</option>
@@ -182,7 +182,7 @@ export function CustomOrderForm() {
           <select
             value={form.budgetRange}
             onChange={(e) => setForm({ ...form, budgetRange: e.target.value })}
-            className="mt-1.5 w-full border border-[#DFD6C0] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#C59B38]"
+            className="mt-1.5 w-full border border-[#CEDAD8] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#F0A514]"
           >
             <option>Under ₹50,000</option>
             <option>₹50,000 – ₹1,00,000</option>
@@ -200,7 +200,7 @@ export function CustomOrderForm() {
             value={form.occasion}
             onChange={(e) => setForm({ ...form, occasion: e.target.value })}
             placeholder="Wedding, Engagement..."
-            className="mt-1.5 w-full border border-[#DFD6C0] px-3.5 py-2.5 text-sm outline-none focus:border-[#C59B38]"
+            className="mt-1.5 w-full border border-[#CEDAD8] px-3.5 py-2.5 text-sm outline-none focus:border-[#F0A514]"
           />
         </div>
       </div>
@@ -209,8 +209,8 @@ export function CustomOrderForm() {
         <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6B6B70]">
           Upload Design / Reference Image (Optional)
         </label>
-        <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-[#B8B8BA] bg-[#F7F3EA] px-4 py-4 text-xs text-[#4A4A4F] transition hover:border-[#C59B38]">
-          <Upload className="h-4 w-4 text-[#C59B38]" />
+        <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-[#B8B8BA] bg-[#F1F5F4] px-4 py-4 text-xs text-[#4A4A4F] transition hover:border-[#F0A514]">
+          <Upload className="h-4 w-4 text-[#F0A514]" />
           <span>
             {uploading
               ? "Optimizing & uploading..."
@@ -237,14 +237,14 @@ export function CustomOrderForm() {
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           placeholder="Describe necklace length, bangle size, gemstone colors, or delivery deadline..."
-          className="mt-1.5 w-full border border-[#DFD6C0] px-3.5 py-2.5 text-sm outline-none focus:border-[#C59B38]"
+          className="mt-1.5 w-full border border-[#CEDAD8] px-3.5 py-2.5 text-sm outline-none focus:border-[#F0A514]"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-[#12100E] py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B38] transition hover:bg-[#C59B38] hover:text-[#12100E] disabled:opacity-60"
+        className="w-full bg-[#0F2D32] py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F0A514] transition hover:bg-[#F0A514] hover:text-[#0F2D32] disabled:opacity-60"
       >
         {submitting ? "Sending Request..." : "Submit Custom Design Request"}
       </button>

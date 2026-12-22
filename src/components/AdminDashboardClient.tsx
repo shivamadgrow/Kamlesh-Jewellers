@@ -267,7 +267,7 @@ export function AdminDashboardClient({
   const openCreateProduct = () => {
     setEditingProd(null);
     setProdForm({
-      sku: `SNJ-NEW-${Math.floor(100 + Math.random() * 899)}`,
+      sku: `RJ-NEW-${Math.floor(100 + Math.random() * 899)}`,
       name: "",
       categoryId: categories[0]?.id || "",
       subCategory: "Necklaces",
@@ -434,12 +434,12 @@ export function AdminDashboardClient({
   const downloadSampleCsv = () => {
     const csv =
       "sku,name,category,subCategory,metal,purity,weightGrams,diamondCarat,basePrice,makingChargePct,occasion,gender,isPiercingFriendly,isFeatured,isNewArrival,tags\n" +
-      "SNJ-GLD-901,Aashna 22K Kundan Choker,gold,Choker sets,Gold,22K,34.5,0,295000,13,Bridal,Women,false,true,true,\"choker,kundan,bridal\"\n" +
-      "SNJ-SLV-902,Diya 925 Silver Anklet,silver,Payal,Silver,925 Sterling,28.0,0,3200,20,Festive,Women,false,false,true,\"payal,silver\"";
+      "RJ-GLD-901,Aashna 22K Kundan Choker,gold,Choker sets,Gold,22K,34.5,0,295000,13,Bridal,Women,false,true,true,\"choker,kundan,bridal\"\n" +
+      "RJ-SLV-902,Diya 925 Silver Anklet,silver,Payal,Silver,925 Sterling,28.0,0,3200,20,Festive,Women,false,false,true,\"payal,silver\"";
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "shreenathji-jewellers-bulk-template.csv";
+    a.download = "rajendra-jewellers-bulk-template.csv";
     a.click();
   };
 
@@ -589,18 +589,18 @@ export function AdminDashboardClient({
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F3EA] text-[#12100E]">
+    <div className="min-h-screen bg-[#F1F5F4] text-[#0F2D32]">
       {/* Top Bar */}
-      <header className="border-b border-[#2B2620] bg-[#12100E] text-white">
+      <header className="border-b border-[#1E4C52] bg-[#0F2D32] text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-header-white.png"
-              alt="Shreenathji Jewellers"
+              alt="Rajendra Jewellers Pvt. Ltd."
               className="h-10 w-auto object-contain"
             />
-            <span className="border-l border-[#3D362D] pl-4 text-xs uppercase tracking-[0.2em] text-[#C59B38]">
+            <span className="border-l border-[#2C656D] pl-4 text-xs uppercase tracking-[0.2em] text-[#F0A514]">
               Atelier Admin • {adminName}
             </span>
           </div>
@@ -609,14 +609,14 @@ export function AdminDashboardClient({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 border border-[#3D362D] px-3.5 py-2 text-xs text-[#EAE3D2] hover:border-[#C59B38] hover:text-white"
+              className="inline-flex items-center gap-1.5 border border-[#2C656D] px-3.5 py-2 text-xs text-[#E6EFEF] hover:border-[#F0A514] hover:text-white"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>View Storefront</span>
             </Link>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 bg-[#1C1915] px-3.5 py-2 text-xs text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
+              className="inline-flex items-center gap-1.5 bg-[#163B40] px-3.5 py-2 text-xs text-[#F0A514] hover:bg-[#F0A514] hover:text-[#0F2D32]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -632,8 +632,8 @@ export function AdminDashboardClient({
               onClick={() => setTab(t.key)}
               className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-xs font-medium uppercase tracking-[0.16em] transition ${
                 tab === t.key
-                  ? "border-[#C59B38] text-[#C59B38]"
-                  : "border-transparent text-[#C4BCA8] hover:text-white"
+                  ? "border-[#F0A514] text-[#F0A514]"
+                  : "border-transparent text-[#B8C9CB] hover:text-white"
               }`}
             >
               <t.icon className="h-3.5 w-3.5" />
@@ -644,8 +644,8 @@ export function AdminDashboardClient({
       </header>
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 border border-[#C59B38] bg-[#12100E] px-5 py-3 text-xs font-medium text-white shadow-xl">
-          <Check className="h-4 w-4 text-[#C59B38]" />
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 border border-[#F0A514] bg-[#0F2D32] px-5 py-3 text-xs font-medium text-white shadow-xl">
+          <Check className="h-4 w-4 text-[#F0A514]" />
           <span>{toast}</span>
         </div>
       )}
@@ -663,25 +663,25 @@ export function AdminDashboardClient({
               ].map(([label, val, sub]) => (
                 <div
                   key={String(label)}
-                  className="border border-[#DFD6C0] bg-white p-6"
+                  className="border border-[#CEDAD8] bg-white p-6"
                 >
                   <span className="text-[11px] uppercase tracking-[0.18em] text-[#6B6B70]">
                     {label}
                   </span>
-                  <p className="mt-2 font-serif text-4xl font-semibold text-[#12100E]">
+                  <p className="mt-2 font-serif text-4xl font-semibold text-[#0F2D32]">
                     {val}
                   </p>
-                  <p className="mt-1 text-xs text-[#A88128]">{sub}</p>
+                  <p className="mt-1 text-xs text-[#C88306]">{sub}</p>
                 </div>
               ))}
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              <div className="border border-[#DFD6C0] bg-white p-6">
+              <div className="border border-[#CEDAD8] bg-white p-6">
                 <h2 className="font-serif text-2xl font-medium">
                   Top Viewed Jewellery Pieces
                 </h2>
-                <div className="mt-4 divide-y divide-[#EFE9DA] text-sm">
+                <div className="mt-4 divide-y divide-[#E7ECEB] text-sm">
                   {topViewed.map((p) => (
                     <div
                       key={p.id}
@@ -695,7 +695,7 @@ export function AdminDashboardClient({
                       </div>
                       <div className="text-right shrink-0">
                         <p className="font-semibold">{p.viewCount} views</p>
-                        <p className="text-xs text-[#A88128]">
+                        <p className="text-xs text-[#C88306]">
                           {p.whatsappClicks} WhatsApp
                         </p>
                       </div>
@@ -704,11 +704,11 @@ export function AdminDashboardClient({
                 </div>
               </div>
 
-              <div className="border border-[#DFD6C0] bg-white p-6">
+              <div className="border border-[#CEDAD8] bg-white p-6">
                 <h2 className="font-serif text-2xl font-medium">
                   Recent Customer Leads
                 </h2>
-                <div className="mt-4 divide-y divide-[#EFE9DA] text-sm">
+                <div className="mt-4 divide-y divide-[#E7ECEB] text-sm">
                   {leads.slice(0, 6).map((l) => (
                     <div
                       key={l.id}
@@ -717,13 +717,13 @@ export function AdminDashboardClient({
                       <div>
                         <p className="font-medium">
                           {l.name}{" "}
-                          <span className="ml-2 bg-[#F7F3EA] px-2 py-0.5 text-[10px] uppercase tracking-wider">
+                          <span className="ml-2 bg-[#F1F5F4] px-2 py-0.5 text-[10px] uppercase tracking-wider">
                             {l.type}
                           </span>
                         </p>
                         <p className="text-xs text-[#6B6B70]">{l.phone}</p>
                       </div>
-                      <span className="border border-[#DFD6C0] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider">
+                      <span className="border border-[#CEDAD8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider">
                         {l.status}
                       </span>
                     </div>
@@ -743,20 +743,20 @@ export function AdminDashboardClient({
                 value={prodSearch}
                 onChange={(e) => setProdSearch(e.target.value)}
                 placeholder="Search products by name, SKU, metal, purity..."
-                className="w-full max-w-md border border-[#DFD6C0] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#C59B38]"
+                className="w-full max-w-md border border-[#CEDAD8] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#F0A514]"
               />
               <button
                 onClick={openCreateProduct}
-                className="inline-flex items-center gap-2 bg-[#12100E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
+                className="inline-flex items-center gap-2 bg-[#0F2D32] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0A514] hover:bg-[#F0A514] hover:text-[#0F2D32]"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add Product</span>
               </button>
             </div>
 
-            <div className="overflow-x-auto border border-[#DFD6C0] bg-white">
+            <div className="overflow-x-auto border border-[#CEDAD8] bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#DFD6C0] bg-[#F7F3EA] text-[10px] uppercase tracking-[0.18em] text-[#6B6B70]">
+                <thead className="border-b border-[#CEDAD8] bg-[#F1F5F4] text-[10px] uppercase tracking-[0.18em] text-[#6B6B70]">
                   <tr>
                     <th className="p-3.5">Piece</th>
                     <th className="p-3.5">SKU</th>
@@ -767,19 +767,19 @@ export function AdminDashboardClient({
                     <th className="p-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFE9DA]">
+                <tbody className="divide-y divide-[#E7ECEB]">
                   {filteredProducts.map((p) => (
-                    <tr key={p.id} className="hover:bg-[#FCFBF7]">
+                    <tr key={p.id} className="hover:bg-[#FAFBF9]">
                       <td className="p-3.5 flex items-center gap-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={p.images[0] || "/products/gold/bridal-necklace-1.webp"}
                           alt={p.name}
-                          className="h-10 w-10 object-cover bg-[#EFE9DA]"
+                          className="h-10 w-10 object-cover bg-[#E7ECEB]"
                         />
                         <div>
-                          <p className="font-medium text-[#12100E]">{p.name}</p>
-                          <div className="flex gap-1.5 text-[10px] text-[#A88128]">
+                          <p className="font-medium text-[#0F2D32]">{p.name}</p>
+                          <div className="flex gap-1.5 text-[10px] text-[#C88306]">
                             {p.isFeatured && <span>Featured</span>}
                             {p.isNewArrival && <span>• New</span>}
                             {p.isPiercingFriendly && <span>• Piercing</span>}
@@ -800,7 +800,7 @@ export function AdminDashboardClient({
                           <button
                             onClick={() => openEditProduct(p)}
                             aria-label="Edit product"
-                            className="p-1.5 text-[#12100E] hover:text-[#C59B38]"
+                            className="p-1.5 text-[#0F2D32] hover:text-[#F0A514]"
                           >
                             <Edit3 className="h-4 w-4" />
                           </button>
@@ -824,7 +824,7 @@ export function AdminDashboardClient({
         {/* ================= TAB: BULK AUTOMATION ================= */}
         {tab === "bulk" && (
           <div className="grid gap-8 lg:grid-cols-2">
-            <div className="border border-[#DFD6C0] bg-white p-7 space-y-4">
+            <div className="border border-[#CEDAD8] bg-white p-7 space-y-4">
               <h2 className="font-serif text-2xl font-medium">
                 1. Bulk CSV / Excel Catalog Import
               </h2>
@@ -835,13 +835,13 @@ export function AdminDashboardClient({
               </p>
               <button
                 onClick={downloadSampleCsv}
-                className="inline-flex items-center gap-2 border border-[#12100E] px-4 py-2 text-xs uppercase tracking-[0.16em]"
+                className="inline-flex items-center gap-2 border border-[#0F2D32] px-4 py-2 text-xs uppercase tracking-[0.16em]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Download Sample CSV Template</span>
               </button>
 
-              <label className="mt-4 block cursor-pointer border border-dashed border-[#B8B8BA] bg-[#F7F3EA] p-6 text-center text-xs hover:border-[#C59B38]">
+              <label className="mt-4 block cursor-pointer border border-dashed border-[#B8B8BA] bg-[#F1F5F4] p-6 text-center text-xs hover:border-[#F0A514]">
                 <span className="font-medium">
                   Click to Select CSV or Excel (.xlsx) File
                 </span>
@@ -854,25 +854,25 @@ export function AdminDashboardClient({
               </label>
 
               {bulkReport && (
-                <div className="border border-[#C59B38] bg-[#FCFBF7] p-4 text-xs">
+                <div className="border border-[#F0A514] bg-[#FAFBF9] p-4 text-xs">
                   {bulkReport}
                 </div>
               )}
             </div>
 
-            <div className="border border-[#DFD6C0] bg-white p-7 space-y-4">
+            <div className="border border-[#CEDAD8] bg-white p-7 space-y-4">
               <h2 className="font-serif text-2xl font-medium">
                 2. Bulk Image Upload (Auto-Map by SKU + WebP)
               </h2>
               <p className="text-xs leading-relaxed text-[#6B6B70]">
                 Select multiple JPG/PNG product photos named with their SKU
-                (e.g. <code>SNJ-GLD-001.jpg</code> or{" "}
-                <code>SNJ-DIA-002_2.png</code>). Every image is converted to
+                (e.g. <code>RJ-GLD-001.jpg</code> or{" "}
+                <code>RJ-DIA-002_2.png</code>). Every image is converted to
                 WebP, thumbnailed, optionally watermarked, and attached to its
                 matching product automatically.
               </p>
 
-              <label className="block cursor-pointer border border-dashed border-[#B8B8BA] bg-[#F7F3EA] p-6 text-center text-xs hover:border-[#C59B38]">
+              <label className="block cursor-pointer border border-dashed border-[#B8B8BA] bg-[#F1F5F4] p-6 text-center text-xs hover:border-[#F0A514]">
                 <span className="font-medium">
                   Select Multiple SKU-Named Product Photos
                 </span>
@@ -886,7 +886,7 @@ export function AdminDashboardClient({
               </label>
 
               {skuImgReport.length > 0 && (
-                <ul className="max-h-48 overflow-y-auto border border-[#E8E0CD] bg-[#FCFBF7] p-3 text-xs space-y-1">
+                <ul className="max-h-48 overflow-y-auto border border-[#DCE5E3] bg-[#FAFBF9] p-3 text-xs space-y-1">
                   {skuImgReport.map((line, i) => (
                     <li key={i}>{line}</li>
                   ))}
@@ -899,7 +899,7 @@ export function AdminDashboardClient({
         {/* ================= TAB: LIVE RATES ================= */}
         {tab === "rates" && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border border-[#DFD6C0] bg-white p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border border-[#CEDAD8] bg-white p-6">
               <div>
                 <h2 className="font-serif text-2xl font-medium">
                   Live Bullion Rates & Auto-Pricing Engine
@@ -913,14 +913,14 @@ export function AdminDashboardClient({
               <div className="flex gap-3">
                 <button
                   onClick={syncRatesApi}
-                  className="inline-flex items-center gap-2 border border-[#12100E] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.16em] hover:border-[#C59B38]"
+                  className="inline-flex items-center gap-2 border border-[#0F2D32] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.16em] hover:border-[#F0A514]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Sync Bullion API</span>
                 </button>
                 <button
                   onClick={saveManualRates}
-                  className="bg-[#12100E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
+                  className="bg-[#0F2D32] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F0A514] hover:bg-[#F0A514] hover:text-[#0F2D32]"
                 >
                   Save Rate Overrides
                 </button>
@@ -931,10 +931,10 @@ export function AdminDashboardClient({
               {rates.map((r) => (
                 <div
                   key={r.metalKey}
-                  className="border border-[#DFD6C0] bg-white p-5 space-y-3"
+                  className="border border-[#CEDAD8] bg-white p-5 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B38]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F0A514]">
                       {r.purity}
                     </span>
                     <span className="text-[10px] text-[#7A7A7D]">
@@ -964,7 +964,7 @@ export function AdminDashboardClient({
                           )
                         );
                       }}
-                      className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm font-semibold outline-none focus:border-[#C59B38]"
+                      className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm font-semibold outline-none focus:border-[#F0A514]"
                     />
                   </div>
                   <p className="text-xs text-[#6B6B70]">
@@ -994,8 +994,8 @@ export function AdminDashboardClient({
                     onClick={() => setLeadFilter(tp)}
                     className={`border px-3 py-1.5 text-[11px] uppercase tracking-wider ${
                       leadFilter === tp
-                        ? "border-[#12100E] bg-[#12100E] text-[#C59B38]"
-                        : "border-[#DFD6C0] bg-white"
+                        ? "border-[#0F2D32] bg-[#0F2D32] text-[#F0A514]"
+                        : "border-[#CEDAD8] bg-white"
                     }`}
                   >
                     {tp.replace(/_/g, " ")}
@@ -1004,7 +1004,7 @@ export function AdminDashboardClient({
               </div>
               <a
                 href={`/api/leads?format=csv&type=${leadFilter}`}
-                className="inline-flex items-center gap-2 bg-[#12100E] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C59B38]"
+                className="inline-flex items-center gap-2 bg-[#0F2D32] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F0A514]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Export CSV</span>
@@ -1017,11 +1017,11 @@ export function AdminDashboardClient({
                 .map((l) => (
                   <div
                     key={l.id}
-                    className="border border-[#DFD6C0] bg-white p-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+                    className="border border-[#CEDAD8] bg-white p-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="bg-[#12100E] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#C59B38]">
+                        <span className="bg-[#0F2D32] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#F0A514]">
                           {l.type.replace(/_/g, " ")}
                         </span>
                         <h3 className="font-serif text-xl font-medium">
@@ -1043,14 +1043,14 @@ export function AdminDashboardClient({
                           .join(" | ")}
                       </p>
                       {l.message && (
-                        <p className="text-sm text-[#1C1915]">{l.message}</p>
+                        <p className="text-sm text-[#163B40]">{l.message}</p>
                       )}
                       {l.referenceImage && (
                         <a
                           href={l.referenceImage}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block text-xs text-[#A88128] underline"
+                          className="inline-block text-xs text-[#C88306] underline"
                         >
                           View Uploaded Reference Image
                         </a>
@@ -1061,7 +1061,7 @@ export function AdminDashboardClient({
                       <select
                         value={l.status}
                         onChange={(e) => updateLeadStatus(l.id, e.target.value)}
-                        className="border border-[#DFD6C0] bg-[#F7F3EA] px-3 py-2 text-xs font-medium outline-none"
+                        className="border border-[#CEDAD8] bg-[#F1F5F4] px-3 py-2 text-xs font-medium outline-none"
                       >
                         <option value="NEW">NEW</option>
                         <option value="CONTACTED">CONTACTED</option>
@@ -1073,13 +1073,13 @@ export function AdminDashboardClient({
                         <a
                           href={buildWhatsAppUrl(
                             l.phone,
-                            `Namaste ${l.name}, this is Shreenathji Jewellers (Delhi Darwaja) regarding your ${l.type
+                            `Namaste ${l.name}, this is Rajendra Jewellers Pvt. Ltd. (Ellisbridge) regarding your ${l.type
                               .toLowerCase()
                               .replace(/_/g, " ")} enquiry.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 border border-[#C59B38] px-3 py-2 text-xs font-medium text-[#12100E] hover:bg-[#C59B38]"
+                          className="inline-flex items-center gap-1.5 border border-[#F0A514] px-3 py-2 text-xs font-medium text-[#0F2D32] hover:bg-[#F0A514]"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span>WhatsApp</span>
@@ -1098,15 +1098,15 @@ export function AdminDashboardClient({
             {/* Store Settings */}
             <form
               onSubmit={saveSettings}
-              className="border border-[#DFD6C0] bg-white p-7 space-y-5"
+              className="border border-[#CEDAD8] bg-white p-7 space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#EFE9DA] pb-4">
+              <div className="flex items-center justify-between border-b border-[#E7ECEB] pb-4">
                 <h2 className="font-serif text-2xl font-medium">
                   Store Details, Offers, Timings & Automation Flags
                 </h2>
                 <button
                   type="submit"
-                  className="bg-[#12100E] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
+                  className="bg-[#0F2D32] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0A514] hover:bg-[#F0A514] hover:text-[#0F2D32]"
                 >
                   Save All Settings
                 </button>
@@ -1122,7 +1122,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setSettings({ ...settings, phone: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1134,7 +1134,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setSettings({ ...settings, whatsapp: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1146,7 +1146,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setSettings({ ...settings, openingHours: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1161,7 +1161,7 @@ export function AdminDashboardClient({
                         announcementText: e.target.value,
                       })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="flex items-end gap-4">
@@ -1202,7 +1202,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setSettings({ ...settings, popupTitle: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1217,7 +1217,7 @@ export function AdminDashboardClient({
                         popupOfferCode: e.target.value,
                       })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1234,7 +1234,7 @@ export function AdminDashboardClient({
                         gstPct: Number(e.target.value),
                       })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -1243,7 +1243,7 @@ export function AdminDashboardClient({
             {/* Banners, Testimonials, Blog */}
             <div className="grid gap-6 lg:grid-cols-3">
               {/* Hero Sliders */}
-              <div className="border border-[#DFD6C0] bg-white p-6 space-y-4">
+              <div className="border border-[#CEDAD8] bg-white p-6 space-y-4">
                 <h3 className="font-serif text-xl font-medium">
                   Hero Slider Banners ({banners.length})
                 </h3>
@@ -1251,7 +1251,7 @@ export function AdminDashboardClient({
                   {banners.map((b) => (
                     <div
                       key={b.id}
-                      className="flex items-center justify-between border border-[#EFE9DA] p-2.5"
+                      className="flex items-center justify-between border border-[#E7ECEB] p-2.5"
                     >
                       <span className="truncate font-medium pr-2">
                         {b.title}
@@ -1273,7 +1273,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setNewBanner({ ...newBanner, title: e.target.value })
                     }
-                    className="w-full border border-[#DFD6C0] px-3 py-2 text-xs"
+                    className="w-full border border-[#CEDAD8] px-3 py-2 text-xs"
                   />
                   <input
                     required
@@ -1282,16 +1282,16 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setNewBanner({ ...newBanner, subtitle: e.target.value })
                     }
-                    className="w-full border border-[#DFD6C0] px-3 py-2 text-xs"
+                    className="w-full border border-[#CEDAD8] px-3 py-2 text-xs"
                   />
-                  <button className="w-full bg-[#12100E] py-2 text-[11px] uppercase tracking-wider text-[#C59B38]">
+                  <button className="w-full bg-[#0F2D32] py-2 text-[11px] uppercase tracking-wider text-[#F0A514]">
                     Add Banner
                   </button>
                 </form>
               </div>
 
               {/* Testimonials */}
-              <div className="border border-[#DFD6C0] bg-white p-6 space-y-4">
+              <div className="border border-[#CEDAD8] bg-white p-6 space-y-4">
                 <h3 className="font-serif text-xl font-medium">
                   Testimonials ({testimonials.length})
                 </h3>
@@ -1299,7 +1299,7 @@ export function AdminDashboardClient({
                   {testimonials.map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center justify-between border border-[#EFE9DA] p-2.5"
+                      className="flex items-center justify-between border border-[#E7ECEB] p-2.5"
                     >
                       <span className="truncate font-medium pr-2">
                         {t.customerName} ({t.rating}★)
@@ -1327,7 +1327,7 @@ export function AdminDashboardClient({
                         customerName: e.target.value,
                       })
                     }
-                    className="w-full border border-[#DFD6C0] px-3 py-2 text-xs"
+                    className="w-full border border-[#CEDAD8] px-3 py-2 text-xs"
                   />
                   <textarea
                     required
@@ -1337,16 +1337,16 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setNewReview({ ...newReview, reviewText: e.target.value })
                     }
-                    className="w-full border border-[#DFD6C0] px-3 py-2 text-xs"
+                    className="w-full border border-[#CEDAD8] px-3 py-2 text-xs"
                   />
-                  <button className="w-full bg-[#12100E] py-2 text-[11px] uppercase tracking-wider text-[#C59B38]">
+                  <button className="w-full bg-[#0F2D32] py-2 text-[11px] uppercase tracking-wider text-[#F0A514]">
                     Add Review
                   </button>
                 </form>
               </div>
 
               {/* Blog / SEO Articles */}
-              <div className="border border-[#DFD6C0] bg-white p-6 space-y-4">
+              <div className="border border-[#CEDAD8] bg-white p-6 space-y-4">
                 <h3 className="font-serif text-xl font-medium">
                   SEO Blog Posts ({blogs.length})
                 </h3>
@@ -1354,7 +1354,7 @@ export function AdminDashboardClient({
                   {blogs.map((b) => (
                     <div
                       key={b.id}
-                      className="flex items-center justify-between border border-[#EFE9DA] p-2.5"
+                      className="flex items-center justify-between border border-[#E7ECEB] p-2.5"
                     >
                       <span className="truncate font-medium pr-2">
                         {b.title}
@@ -1376,7 +1376,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setNewBlog({ ...newBlog, title: e.target.value })
                     }
-                    className="w-full border border-[#DFD6C0] px-3 py-2 text-xs"
+                    className="w-full border border-[#CEDAD8] px-3 py-2 text-xs"
                   />
                   <input
                     required
@@ -1385,7 +1385,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setNewBlog({ ...newBlog, excerpt: e.target.value })
                     }
-                    className="w-full border border-[#DFD6C0] px-3 py-2 text-xs"
+                    className="w-full border border-[#CEDAD8] px-3 py-2 text-xs"
                   />
                   <textarea
                     required
@@ -1395,9 +1395,9 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setNewBlog({ ...newBlog, content: e.target.value })
                     }
-                    className="w-full border border-[#DFD6C0] px-3 py-2 text-xs"
+                    className="w-full border border-[#CEDAD8] px-3 py-2 text-xs"
                   />
-                  <button className="w-full bg-[#12100E] py-2 text-[11px] uppercase tracking-wider text-[#C59B38]">
+                  <button className="w-full bg-[#0F2D32] py-2 text-[11px] uppercase tracking-wider text-[#F0A514]">
                     Publish Article
                   </button>
                 </form>
@@ -1405,7 +1405,7 @@ export function AdminDashboardClient({
             </div>
 
             {/* Gallery Management */}
-            <div className="border border-[#DFD6C0] bg-white p-6 space-y-4">
+            <div className="border border-[#CEDAD8] bg-white p-6 space-y-4">
               <h3 className="font-serif text-xl font-medium">
                 Instagram Style Gallery ({gallery.length})
               </h3>
@@ -1413,7 +1413,7 @@ export function AdminDashboardClient({
                 {gallery.map((g) => (
                   <div
                     key={g.id}
-                    className="flex items-center justify-between border border-[#EFE9DA] p-2.5 text-xs"
+                    className="flex items-center justify-between border border-[#E7ECEB] p-2.5 text-xs"
                   >
                     <span className="truncate pr-2">{g.title}</span>
                     <button
@@ -1433,10 +1433,10 @@ export function AdminDashboardClient({
       {/* Product Add/Edit Modal */}
       {prodModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 overflow-y-auto">
-          <div className="relative my-8 w-full max-w-2xl border border-[#C59B38]/50 bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="relative my-8 w-full max-w-2xl border border-[#F0A514]/50 bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setProdModalOpen(false)}
-              className="absolute right-4 top-4 text-[#6B6B70] hover:text-[#12100E]"
+              className="absolute right-4 top-4 text-[#6B6B70] hover:text-[#0F2D32]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -1456,7 +1456,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProdForm({ ...prodForm, sku: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1469,7 +1469,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProdForm({ ...prodForm, name: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -1484,7 +1484,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProdForm({ ...prodForm, categoryId: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] bg-white px-3 py-2 text-sm"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -1502,7 +1502,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProdForm({ ...prodForm, subCategory: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1514,7 +1514,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProdForm({ ...prodForm, stockStatus: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] bg-white px-3 py-2 text-sm"
                   >
                     <option value="IN_STOCK">IN_STOCK</option>
                     <option value="MADE_TO_ORDER">MADE_TO_ORDER</option>
@@ -1533,7 +1533,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProdForm({ ...prodForm, metal: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] bg-white px-3 py-2 text-sm"
                   >
                     <option>Gold</option>
                     <option>Diamond</option>
@@ -1549,7 +1549,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProdForm({ ...prodForm, purity: e.target.value })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1566,7 +1566,7 @@ export function AdminDashboardClient({
                         weightGrams: Number(e.target.value),
                       })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1583,12 +1583,12 @@ export function AdminDashboardClient({
                         makingChargePct: Number(e.target.value),
                       })
                     }
-                    className="mt-1 w-full border border-[#DFD6C0] px-3 py-2 text-sm"
+                    className="mt-1 w-full border border-[#CEDAD8] px-3 py-2 text-sm"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 border border-[#EFE9DA] bg-[#FCFBF7] p-3">
+              <div className="flex flex-wrap gap-4 border border-[#E7ECEB] bg-[#FAFBF9] p-3">
                 <label className="flex items-center gap-1.5">
                   <input
                     type="checkbox"
@@ -1662,7 +1662,7 @@ export function AdminDashboardClient({
                   multiple
                   accept="image/*"
                   onChange={handleProductImageUpload}
-                  className="mt-1 block w-full border border-[#DFD6C0] p-2"
+                  className="mt-1 block w-full border border-[#CEDAD8] p-2"
                 />
                 <div className="mt-2 flex flex-wrap gap-2">
                   {prodForm.images.map((img, i) => (
@@ -1679,7 +1679,7 @@ export function AdminDashboardClient({
 
               <button
                 type="submit"
-                className="w-full bg-[#12100E] py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
+                className="w-full bg-[#0F2D32] py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#F0A514] hover:bg-[#F0A514] hover:text-[#0F2D32]"
               >
                 {editingProd
                   ? "Save Changes"

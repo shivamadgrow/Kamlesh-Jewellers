@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Bridal Gold, Kundan & Polki Trousseau Jewellery in Ahmedabad",
   description:
-    "Curated Gujarati & Indian bridal jewellery sets, Kundan Polki rani haars, antique temple chokers, bridal naths & maang tikkas at Shreenathji Jewellers, Delhi Darwaja.",
+    "Curated Gujarati & Indian bridal jewellery sets, Kundan Polki rani haars, antique temple chokers, bridal naths & maang tikkas at Rajendra Jewellers Pvt. Ltd., Ellisbridge.",
 };
 
 export default function BridalPage() {
@@ -23,7 +23,7 @@ export default function BridalPage() {
         highlights: [
           {
             title: "Private Family Consultations",
-            detail: "Relaxed, unhurried styling sessions at our Delhi Darwaja showroom to match your wedding attire.",
+            detail: "Relaxed, unhurried styling sessions at our Ellisbridge showroom to match your wedding attire.",
           },
           {
             title: "Modular Detachable Sets",

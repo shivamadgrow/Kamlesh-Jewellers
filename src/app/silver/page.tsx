@@ -5,9 +5,9 @@ import { CollectionPageTemplate } from "@/components/CollectionPageTemplate";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "925 Silver Payal, Chains & 999 Pooja Silver in Old City, Ahmedabad",
+  title: "925 Silver Payal, Chains & 999 Pooja Silver on C.G. Road, Ellisbridge, Ahmedabad",
   description:
-    "Explore 925 sterling silver ghungroo payal, men's kadas, rings, and 999 pure silver Ganesha idols, pooja thalis, coins & baby giftware at Shreenathji Jewellers.",
+    "Explore 925 sterling silver ghungroo payal, men's kadas, rings, and 999 pure silver Ganesha idols, pooja thalis, coins & baby giftware at Rajendra Jewellers Pvt. Ltd..",
 };
 
 export default function SilverPage() {

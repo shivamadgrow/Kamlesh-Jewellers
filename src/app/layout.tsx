@@ -25,32 +25,32 @@ const jost = Jost({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://shreenathjijewellers.in";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rajendrajewellers.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Shreenathji Jewellers | Gold, Diamond & Silver Jewellery in Delhi Darwaja, Ahmedabad",
-    template: "%s | Shreenathji Jewellers Delhi Darwaja",
+    default: "Rajendra Jewellers Pvt. Ltd. | Gold, Diamond & Silver Jewellery in C.G. Road, Ellisbridge, Ahmedabad",
+    template: "%s | Rajendra Jewellers Pvt. Ltd. Ellisbridge",
   },
   description:
-    "Established jewellery showroom in Delhi Darwaja, Ahmedabad offering 22K BIS Hallmarked Gold, IGI Certified Diamonds, Pure Silver, Custom Jewellery & Hygienic Painless Piercing. Rated 4.9★ (2,659+ reviews).",
+    "Established jewellery showroom in C.G. Road, Ellisbridge, Ahmedabad offering 22K BIS Hallmarked Gold, IGI Certified Diamonds, Pure Silver, Custom Jewellery & Hygienic Painless Piercing. Rated 4.9★ (2,659+ reviews).",
   keywords: [
-    "jewellery shop in Old City, Ahmedabad",
+    "jewellery shop on C.G. Road, Ellisbridge, Ahmedabad",
     "jewellers in Ahmedabad",
     "gold jewellery Ahmedabad",
-    "silver jewellery Delhi Darwaja",
+    "silver jewellery Ellisbridge",
     "diamond jewellery Ahmedabad",
     "custom jewellery Ahmedabad",
-    "ear piercing in Old City, Ahmedabad",
-    "Shreenathji Jewellers",
+    "ear piercing on C.G. Road, Ellisbridge, Ahmedabad",
+    "Rajendra Jewellers Pvt. Ltd.",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Shreenathji Jewellers",
-    title: "Shreenathji Jewellers — Fine Gold, Silver & Diamond Atelier in Delhi Darwaja, Ahmedabad",
+    siteName: "Rajendra Jewellers Pvt. Ltd.",
+    title: "Rajendra Jewellers Pvt. Ltd. — Fine Gold, Silver & Diamond Atelier in C.G. Road, Ellisbridge, Ahmedabad",
     description:
       "Unique modern & bridal jewellery, custom made-to-order designs, and painless hygienic ear & nose piercing. Rated 4.9★ by 2,659+ families.",
     images: [
@@ -58,17 +58,17 @@ export const metadata: Metadata = {
         url: "/images/editorial/hero-gold.webp",
         width: 1600,
         height: 900,
-        alt: "Shreenathji Jewellers 22K Gold & Diamond Collection",
+        alt: "Rajendra Jewellers Pvt. Ltd. 22K Gold & Diamond Collection",
       },
     ],
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=3", sizes: "any" },
-      { url: "/icon.png?v=3", type: "image/png" },
+      { url: "/favicon.ico?v=4", sizes: "any" },
+      { url: "/icon.png?v=4", type: "image/png" },
     ],
-    shortcut: "/favicon.ico?v=3",
-    apple: "/apple-icon.png?v=3",
+    shortcut: "/favicon.ico?v=4",
+    apple: "/apple-icon.png?v=4",
   },
 };
 
@@ -82,24 +82,25 @@ export default async function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "JewelryStore",
-    name: settings?.brandName || "Shreenathji Jewellers",
+    name: settings?.brandName || "Rajendra Jewellers Pvt. Ltd.",
     image: `${SITE_URL}/images/editorial/hero-gold.webp`,
     logo: `${SITE_URL}/images/logo-dark.png`,
     url: SITE_URL,
-    telephone: settings?.phone || "094290 62804",
+    telephone: [settings?.phone || "97120 57444", "98252 18893"],
     priceRange: "₹₹ - ₹₹₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "379, Old City, Delhi Chakla, Delhi darwaja",
+      streetAddress:
+        "6-G Floor, 103 - 1st Floor, National Plaza, Chimanlal Girdharlal Rd, near Sasuji Dining Hall, opposite Lal Bunglow, Mithakhali, Ellisbridge",
       addressLocality: "Ahmedabad",
       addressRegion: "Gujarat",
-      postalCode: "380001",
+      postalCode: "380006",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 23.0355,
-      longitude: 72.5835,
+      latitude: 23.0273,
+      longitude: 72.5594,
     },
     openingHoursSpecification: [
       {
@@ -129,7 +130,7 @@ export default async function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${inter.variable} ${jost.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FCFBF7] text-[#12100E] antialiased selection:bg-[#C59B38]/25 selection:text-[#12100E]">
+      <body className="min-h-screen flex flex-col bg-[#FAFBF9] text-[#0F2D32] antialiased selection:bg-[#F0A514]/25 selection:text-[#0F2D32]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

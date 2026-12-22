@@ -107,9 +107,9 @@ export function buildAutoProductSEO(input: {
   weightGrams: number;
   occasion: string;
 }) {
-  const seoTitle = `${input.name} (${input.purity} ${input.metal}) | Shreenathji Jewellers Ahmedabad`;
-  const seoDescription = `Shop ${input.name} in certified ${input.purity} ${input.metal} (${input.weightGrams}g) for ${input.occasion}. Crafted by Shreenathji Jewellers, 379 Old City, Delhi Chakla, Delhi Darwaja, Ahmedabad. BIS Hallmarked with fair transparent pricing.`;
-  const altText = `${input.name} - ${input.purity} ${input.metal} ${input.subCategory} at Shreenathji Jewellers Ahmedabad`;
+  const seoTitle = `${input.name} (${input.purity} ${input.metal}) | Rajendra Jewellers Pvt. Ltd. Ahmedabad`;
+  const seoDescription = `Shop ${input.name} in certified ${input.purity} ${input.metal} (${input.weightGrams}g) for ${input.occasion}. Crafted by Rajendra Jewellers Pvt. Ltd., National Plaza, Chimanlal Girdharlal Rd, Mithakhali, Ellisbridge, Ahmedabad. BIS Hallmarked with fair transparent pricing.`;
+  const altText = `${input.name} - ${input.purity} ${input.metal} ${input.subCategory} at Rajendra Jewellers Pvt. Ltd. Ahmedabad`;
   return { seoTitle, seoDescription, altText };
 }
 

@@ -5,7 +5,7 @@ import { syncLiveMetalRates } from "@/lib/rates";
 export async function POST(req: NextRequest) {
   const admin = await getAdminFromRequest(req);
   const cronSecret = req.headers.get("x-cron-secret");
-  const expectedSecret = process.env.CRON_SECRET || "snj-cron-secret-2026";
+  const expectedSecret = process.env.CRON_SECRET || "rj-cron-secret-2026";
 
   if (!admin && cronSecret !== expectedSecret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const secret = searchParams.get("secret") || req.headers.get("authorization")?.replace("Bearer ", "");
-  const expectedSecret = process.env.CRON_SECRET || "snj-cron-secret-2026";
+  const expectedSecret = process.env.CRON_SECRET || "rj-cron-secret-2026";
 
   if (secret !== expectedSecret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

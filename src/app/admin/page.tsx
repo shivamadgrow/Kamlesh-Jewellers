@@ -61,10 +61,10 @@ export default async function AdminPage() {
         createdAt: l.createdAt.toISOString(),
       }))}
       initialSettings={{
-        brandName: settings?.brandName || "Shreenathji Jewellers",
+        brandName: settings?.brandName || "Rajendra Jewellers Pvt. Ltd.",
         tagline: settings?.tagline || "",
-        phone: settings?.phone || "094290 62804",
-        whatsapp: settings?.whatsapp || "919429062804",
+        phone: settings?.phone || "97120 57444",
+        whatsapp: settings?.whatsapp || "919712057444",
         email: settings?.email || "",
         address: settings?.address || "",
         openingHours: settings?.openingHours || "Open Daily: 10:00 AM – 9:00 PM",

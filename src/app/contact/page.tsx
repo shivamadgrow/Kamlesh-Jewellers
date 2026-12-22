@@ -10,64 +10,72 @@ import { MapPin, Phone, Clock, MessageCircle } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Contact & Showroom Directions — Delhi Darwaja, Ahmedabad",
+  title: "Contact & Showroom Directions — C.G. Road, Ellisbridge, Ahmedabad",
   description:
-    "Visit Shreenathji Jewellers at 379, Old City, Delhi Chakla, Delhi darwaja, Ahmedabad. Call or WhatsApp 094290 62804. Open daily from 10 AM.",
+    "Visit Rajendra Jewellers Pvt. Ltd. at 6-G Floor, 103 - 1st Floor, National Plaza, Chimanlal Girdharlal Rd, Mithakhali, Ellisbridge, Ahmedabad. Call or WhatsApp 97120 57444. Open daily from 10 AM.",
 };
 
 export default async function ContactPage() {
   const { settings } = await getSiteChromeData();
-  const phone = settings?.phone || "094290 62804";
-  const whatsapp = settings?.whatsapp || "919429062804";
+  const phone = settings?.phone || "97120 57444";
+  const whatsapp = settings?.whatsapp || "919712057444";
   const address =
     settings?.address ||
-    "379, Old City, Delhi Chakla, Delhi darwaja, Ahmedabad, Gujarat 380001";
+    "6-G Floor, 103 - 1st Floor, National Plaza, Chimanlal Girdharlal Rd, near Sasuji Dining Hall, opposite Lal Bunglow, Mithakhali, Ellisbridge, Ahmedabad, Gujarat 380006";
   const hours = settings?.openingHours || "Open Daily: 10:00 AM – 9:00 PM";
   const mapUrl =
     settings?.googleMapsEmbedUrl ||
-    "https://www.google.com/maps?q=Shreenathji+Jewellers+379+Old+City+Delhi+Chakla+Delhi+Darwaja+Ahmedabad+380001&output=embed";
+    "https://www.google.com/maps?q=Rajendra+Jewellers+National+Plaza+Chimanlal+Girdharlal+Rd+Mithakhali+Ellisbridge+Ahmedabad+380006&output=embed";
 
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F7F3EA]">
-        <section className="bg-[#12100E] py-14 text-white border-b border-[#2B2620]">
+      <main className="flex-1 bg-[#F1F5F4]">
+        <section className="bg-[#0F2D32] py-14 text-white border-b border-[#1E4C52]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#C59B38]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#F0A514]">
               Showroom Concierge
             </p>
             <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
-              Visit or Reach Shreenathji Jewellers
+              Visit or Reach Rajendra Jewellers Pvt. Ltd.
             </h1>
           </div>
         </section>
 
         <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-6">
-            <div className="border border-[#DFD6C0] bg-white p-7 space-y-5 text-sm">
+            <div className="border border-[#CEDAD8] bg-white p-7 space-y-5 text-sm">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C59B38]" />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#F0A514]" />
                 <div>
-                  <p className="font-semibold text-[#12100E]">Showroom Address</p>
+                  <p className="font-semibold text-[#0F2D32]">Showroom Address</p>
                   <p className="mt-1 text-[#4A4A4F]">{address}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="mt-1 h-4 w-4 shrink-0 text-[#C59B38]" />
+                <Phone className="mt-1 h-4 w-4 shrink-0 text-[#F0A514]" />
                 <div>
-                  <p className="font-semibold text-[#12100E]">Phone & WhatsApp</p>
-                  <a
-                    href={`tel:${phone.replace(/\s+/g, "")}`}
-                    className="mt-1 block text-[#4A4A4F] hover:text-[#C59B38]"
-                  >
-                    {phone}
-                  </a>
+                  <p className="font-semibold text-[#0F2D32]">Phone &amp; WhatsApp</p>
+                  <div className="mt-1 flex flex-col gap-0.5">
+                    <a
+                      href={`tel:${phone.replace(/\s+/g, "")}`}
+                      className="text-[#4A4A4F] hover:text-[#F0A514]"
+                    >
+                      {phone}
+                    </a>
+                    <a
+                      href="tel:9825218893"
+                      className="text-[#4A4A4F] hover:text-[#F0A514]"
+                    >
+                      98252 18893
+                    </a>
+                  </div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Clock className="mt-1 h-4 w-4 shrink-0 text-[#C59B38]" />
+                <Clock className="mt-1 h-4 w-4 shrink-0 text-[#F0A514]" />
                 <div>
-                  <p className="font-semibold text-[#12100E]">Showroom Hours</p>
+                  <p className="font-semibold text-[#0F2D32]">Showroom Hours</p>
                   <p className="mt-1 text-[#4A4A4F]">{hours}</p>
                 </div>
               </div>
@@ -75,18 +83,18 @@ export default async function ContactPage() {
               <div className="flex gap-3 pt-2">
                 <a
                   href={`tel:${phone.replace(/\s+/g, "")}`}
-                  className="flex-1 bg-[#12100E] py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#C59B38] hover:text-[#12100E]"
+                  className="flex-1 bg-[#0F2D32] py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#F0A514] hover:text-[#0F2D32]"
                 >
                   Call Now
                 </a>
                 <a
                   href={buildWhatsAppUrl(
                     whatsapp,
-                    "Hello Shreenathji Jewellers, I have an enquiry."
+                    "Hello Rajendra Jewellers Pvt. Ltd., I have an enquiry."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-1 items-center justify-center gap-1.5 border border-[#12100E] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#12100E] hover:border-[#C59B38] hover:text-[#A88128]"
+                  className="flex flex-1 items-center justify-center gap-1.5 border border-[#0F2D32] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#0F2D32] hover:border-[#F0A514] hover:text-[#C88306]"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>WhatsApp</span>
@@ -94,9 +102,9 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="h-72 overflow-hidden border border-[#DFD6C0] bg-[#EFE9DA]">
+            <div className="h-72 overflow-hidden border border-[#CEDAD8] bg-[#E7ECEB]">
               <iframe
-                title="Shreenathji Jewellers Map"
+                title="Rajendra Jewellers Pvt. Ltd. Map"
                 src={mapUrl}
                 className="h-full w-full border-0"
                 loading="lazy"

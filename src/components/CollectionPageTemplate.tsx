@@ -42,29 +42,29 @@ export async function CollectionPageTemplate({
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F7F3EA]">
+      <main className="flex-1 bg-[#F1F5F4]">
         {/* Tailored Editorial Hero */}
-        <section className="bg-[#12100E] py-16 text-white border-b border-[#2B2620]">
+        <section className="bg-[#0F2D32] py-16 text-white border-b border-[#1E4C52]">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <nav className="mb-4 flex items-center gap-2 text-xs text-[#C4BCA8]">
-                <Link href="/" className="hover:text-[#C59B38]">
+              <nav className="mb-4 flex items-center gap-2 text-xs text-[#B8C9CB]">
+                <Link href="/" className="hover:text-[#F0A514]">
                   Home
                 </Link>
                 <span>/</span>
-                <Link href="/collections" className="hover:text-[#C59B38]">
+                <Link href="/collections" className="hover:text-[#F0A514]">
                   Collections
                 </Link>
                 <span>/</span>
-                <span className="text-[#C59B38]">{cat?.name || config.title}</span>
+                <span className="text-[#F0A514]">{cat?.name || config.title}</span>
               </nav>
-              <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#C59B38]">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#F0A514]">
                 {config.eyebrow}
               </p>
               <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
                 {config.title}
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#EAE3D2]">
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#E6EFEF]">
                 {config.subtitle}
               </p>
 
@@ -74,7 +74,7 @@ export async function CollectionPageTemplate({
                   <Link
                     key={sub}
                     href={`/shop?q=${encodeURIComponent(sub)}`}
-                    className="border border-[#3D362D] bg-[#1C1915] px-3.5 py-1.5 text-[11px] text-[#EAE3D2] transition hover:border-[#C59B38] hover:text-[#C59B38]"
+                    className="border border-[#2C656D] bg-[#163B40] px-3.5 py-1.5 text-[11px] text-[#E6EFEF] transition hover:border-[#F0A514] hover:text-[#F0A514]"
                   >
                     {sub}
                   </Link>
@@ -83,7 +83,7 @@ export async function CollectionPageTemplate({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#2B2620]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#1E4C52]">
                 <Image
                   src={config.heroImage}
                   alt={config.title}
@@ -98,13 +98,13 @@ export async function CollectionPageTemplate({
         </section>
 
         {/* Department Highlights Strip */}
-        <section className="border-b border-[#DFD6C0] bg-white">
-          <div className="mx-auto grid max-w-7xl divide-y divide-[#E8E0CD] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
+        <section className="border-b border-[#CEDAD8] bg-white">
+          <div className="mx-auto grid max-w-7xl divide-y divide-[#DCE5E3] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
             {config.highlights.map((h) => (
               <div key={h.title} className="flex items-start gap-3 py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6518]" />
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#9A6200]" />
                 <div>
-                  <h2 className="font-serif text-lg font-medium text-[#12100E]">
+                  <h2 className="font-serif text-lg font-medium text-[#0F2D32]">
                     {h.title}
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-[#525257]">
@@ -125,19 +125,19 @@ export async function CollectionPageTemplate({
         />
 
         {/* Custom Atelier Callout */}
-        <section className="border-t border-[#DFD6C0] bg-white py-12">
+        <section className="border-t border-[#CEDAD8] bg-white py-12">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
             <div>
-              <h2 className="font-serif text-2xl font-medium text-[#12100E]">
+              <h2 className="font-serif text-2xl font-medium text-[#0F2D32]">
                 Looking for a custom weight or bespoke {config.title.toLowerCase()} piece?
               </h2>
               <p className="mt-1 text-xs text-[#525257]">
-                Upload your reference design or visit our showroom at 379, Old City, Delhi Chakla, Delhi Darwaja.
+                Upload your reference design or visit our showroom at National Plaza, C.G. Road, Mithakhali, Ellisbridge.
               </p>
             </div>
             <Link
               href="/custom-jewellery"
-              className="inline-flex items-center gap-2 bg-[#12100E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B38] hover:bg-[#C59B38] hover:text-[#12100E]"
+              className="inline-flex items-center gap-2 bg-[#0F2D32] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0A514] hover:bg-[#F0A514] hover:text-[#0F2D32]"
             >
               <span>Request Custom Design</span>
               <ArrowRight className="h-4 w-4" />

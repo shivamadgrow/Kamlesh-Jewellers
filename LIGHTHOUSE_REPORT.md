@@ -1,4 +1,4 @@
-# Lighthouse Audit Report — Shreenathji Jewellers
+# Lighthouse Audit Report — Rajendra Jewellers Pvt. Ltd.
 
 Measured against production build (`npm run build && npm run start`) at `http://localhost:3000` using Google Chrome Headless & Lighthouse CLI.
 

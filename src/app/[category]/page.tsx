@@ -52,24 +52,24 @@ export default async function CategoryPage({
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F7F3EA]">
-        <section className="bg-[#12100E] py-16 text-white border-b border-[#2B2620]">
+      <main className="flex-1 bg-[#F1F5F4]">
+        <section className="bg-[#0F2D32] py-16 text-white border-b border-[#1E4C52]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <nav className="mb-4 flex items-center gap-2 text-xs text-[#C4BCA8]">
-              <Link href="/" className="hover:text-[#C59B38]">
+            <nav className="mb-4 flex items-center gap-2 text-xs text-[#B8C9CB]">
+              <Link href="/" className="hover:text-[#F0A514]">
                 Home
               </Link>
               <span>/</span>
-              <Link href="/shop" className="hover:text-[#C59B38]">
+              <Link href="/shop" className="hover:text-[#F0A514]">
                 Collections
               </Link>
               <span>/</span>
-              <span className="text-[#C59B38]">{cat.name}</span>
+              <span className="text-[#F0A514]">{cat.name}</span>
             </nav>
             <h1 className="font-serif text-4xl font-medium sm:text-5xl">
               {cat.name}
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#EAE3D2]">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E6EFEF]">
               {cat.description}
             </p>
           </div>

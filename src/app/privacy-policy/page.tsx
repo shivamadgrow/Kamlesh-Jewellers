@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for Shreenathji Jewellers, Delhi Darwaja, Ahmedabad.",
+  description: "Privacy Policy for Rajendra Jewellers Pvt. Ltd., C.G. Road, Ellisbridge, Ahmedabad.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -13,15 +13,15 @@ export default function PrivacyPolicyPage() {
     <>
       <Header />
       <main className="flex-1 bg-white">
-        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 space-y-5 text-sm leading-relaxed text-[#2B2620]">
-          <h1 className="font-serif text-4xl font-medium text-[#12100E]">
+        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 space-y-5 text-sm leading-relaxed text-[#1E4C52]">
+          <h1 className="font-serif text-4xl font-medium text-[#0F2D32]">
             Privacy Policy
           </h1>
           <p className="text-xs text-[#6B6B70]">
-            Last updated: December 2026 • Shreenathji Jewellers, Delhi Darwaja, Ahmedabad
+            Last updated: December 2026 • Rajendra Jewellers Pvt. Ltd., C.G. Road, Ellisbridge, Ahmedabad
           </p>
           <p>
-            Shreenathji Jewellers respects your privacy. Information submitted
+            Rajendra Jewellers Pvt. Ltd. respects your privacy. Information submitted
             through our custom jewellery enquiry, piercing appointment, store
             visit, or contact forms (such as your name, phone number, email, and
             design preferences) is used solely to coordinate your showroom
@@ -33,9 +33,11 @@ export default function PrivacyPolicyPage() {
             wishlist items, language preference, and cookie consent choice.
           </p>
           <p>
-            For any data deletion or privacy requests, please call 094290 62804
-            or visit our showroom at 379, Old City, Delhi Chakla, Delhi
-            darwaja, Ahmedabad, Gujarat 380001.
+            For any data deletion or privacy requests, please call 97120 57444
+            or 98252 18893, or visit our showroom at 6-G Floor, 103 - 1st Floor,
+            National Plaza, Chimanlal Girdharlal Rd, near Sasuji Dining Hall,
+            opposite Lal Bunglow, Mithakhali, Ellisbridge, Ahmedabad, Gujarat
+            380006.
           </p>
         </div>
       </main>

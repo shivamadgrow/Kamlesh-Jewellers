@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
           coverImage: data.coverImage || "/images/editorial/hero-gold.webp",
           category: data.category || "Jewellery Guide",
           tags: data.tags || "",
-          seoTitle: `${data.title} | Shreenathji Jewellers`,
+          seoTitle: `${data.title} | Rajendra Jewellers Pvt. Ltd.`,
           seoDescription: data.excerpt,
           published: true,
         },

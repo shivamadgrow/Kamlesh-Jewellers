@@ -85,7 +85,7 @@ model MetalRate {
 
 model SiteSettings {
   id                      String   @id @default("main")
-  brandName               String   @default("Shreenathji Jewellers")
+  brandName               String   @default("Rajendra Jewellers Pvt. Ltd.")
   tagline                 String
   phone                   String
   whatsapp                String
